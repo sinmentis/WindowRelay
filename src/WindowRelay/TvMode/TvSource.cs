@@ -43,8 +43,8 @@ namespace OnTopReplica.TvMode {
         /// <summary>Moves the content onto the TV display.</summary>
         public abstract void PlaceOnTv();
 
-        /// <summary>Undoes <see cref="PlaceOnTv"/>.</summary>
-        public abstract void RestorePlacement();
+        /// <summary>Undoes <see cref="PlaceOnTv"/>, optionally moving the source to a visible screen.</summary>
+        public abstract bool RestorePlacement(Screen returnScreen = null);
 
         /// <summary>
         /// Gets the processes whose audio must currently play on the TV

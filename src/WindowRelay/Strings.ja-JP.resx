@@ -417,6 +417,12 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>更新を自動的に確認</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>キャスト</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>キャスト停止時にウィンドウをこの画面に戻して前面に表示する</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>タブ「{0}」の音声だけがテレビで再生されています。ブラウザーのほかの音声はこの PC で再生されます。</value>
   </data>

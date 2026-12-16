@@ -417,6 +417,12 @@ Programmet krever Windows Vista Home Premium eller nyere.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Se etter oppdateringer automatisk</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Casting</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Flytt vinduet tilbake til denne skjermen og bring det frem når castingen stopper</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Bare lyden fra fanen «{0}» spilles på TV-en. Resten av nettleseren spilles på denne PC-en.</value>
   </data>

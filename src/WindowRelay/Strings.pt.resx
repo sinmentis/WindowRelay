@@ -418,6 +418,12 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Procurar atualizações automaticamente</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Transmissão</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Ao parar a transmissão, devolver a janela a este ecrã e trazê-la para a frente</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Só o som do separador “{0}” toca na TV. O resto do navegador toca neste PC.</value>
   </data>

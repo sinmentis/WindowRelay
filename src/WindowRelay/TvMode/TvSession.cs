@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using OnTopReplica.Native;
+using OnTopReplica.Properties;
 
 namespace OnTopReplica.TvMode {
 
@@ -27,6 +28,7 @@ namespace OnTopReplica.TvMode {
         AudioRouter _audio;
         int _ticks;
         bool _active;
+        bool _focusAfterStop;
 
         public TvSession(WindowHandle window, Screen tvScreen, Form remote, TvMirror mirror) {
             _source = new WindowTvSource(window, tvScreen);
@@ -67,6 +69,10 @@ namespace OnTopReplica.TvMode {
 
         public bool IsActive {
             get { return _active; }
+        }
+
+        public bool ShouldFocusWindow {
+            get { return _focusAfterStop && _source.IsAlive; }
         }
 
         public void Start(string audioDeviceId) {
@@ -155,13 +161,38 @@ namespace OnTopReplica.TvMode {
             PublishTabAudioSession();
 
             try {
-                _source.RestorePlacement();
+                var returnScreen = Settings.Default.ReturnWindowOnStop ? RemoteScreen() : null;
+                _focusAfterStop = _source.RestorePlacement(returnScreen) && returnScreen != null;
             }
             catch (Exception ex) {
                 Log.WriteException("Unable to restore the TV window", ex);
             }
 
             Log.Write("TV session stopped");
+        }
+
+        public void FocusRestoredWindow() {
+            if (!ShouldFocusWindow)
+                return;
+            _focusAfterStop = false;
+
+            var hwnd = Window.Handle;
+            if (WindowManagerMethods.GetForegroundWindow() == hwnd || WindowManagerMethods.SetForegroundWindow(hwnd))
+                return;
+
+            Log.Write("Unable to bring the restored TV window to the foreground");
+            if (!TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
+                TvModeMethods.SWP_NOSIZE | TvModeMethods.SWP_NOMOVE | TvModeMethods.SWP_SHOWWINDOW))
+                Log.Write("Unable to bring the restored TV window to the top (Win32 error {0})", System.Runtime.InteropServices.Marshal.GetLastPInvokeError());
+        }
+
+        private Screen RemoteScreen() {
+            var bounds = _remote.WindowState == FormWindowState.Minimized ? _remote.RestoreBounds : _remote.Bounds;
+            if (!bounds.IsEmpty && Screen.AllScreens.Any(s => s.Bounds.IntersectsWith(bounds)))
+                return Screen.FromRectangle(bounds);
+            if (bounds.IsEmpty && _remote.IsHandleCreated)
+                return Screen.FromControl(_remote);
+            return Screen.PrimaryScreen ?? Screen.AllScreens.FirstOrDefault();
         }
 
         private void Timer_Tick(object sender, EventArgs e) {

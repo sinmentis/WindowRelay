@@ -418,6 +418,12 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Buscar actualizaciones automáticamente</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Transmisión</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Al detener la transmisión, devolver la ventana a esta pantalla y traerla al frente</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Solo el sonido de la pestaña «{0}» suena en la TV. El resto del navegador suena en este PC.</value>
   </data>

@@ -418,6 +418,12 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Controlla automaticamente gli aggiornamenti</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Trasmissione</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Al termine della trasmissione, riporta la finestra su questo schermo e portala in primo piano</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Sulla TV si sente solo l'audio della scheda “{0}”. Il resto del browser si sente su questo PC.</value>
   </data>

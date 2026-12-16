@@ -418,6 +418,12 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Check for updates automatically</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Casting</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Return the window to this screen and bring it to the front when casting stops</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Only the sound of the tab "{0}" plays on the TV. The rest of the browser plays on this PC.</value>
   </data>

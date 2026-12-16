@@ -312,6 +312,12 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Tarkista päivitykset automaattisesti</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Lähetys</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Palauta ikkuna tälle näytölle ja tuo se etualalle lähetyksen päätyttyä</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Vain välilehden ”{0}” ääni kuuluu televisiosta. Muu selaimen ääni kuuluu tältä tietokoneelta.</value>
   </data>

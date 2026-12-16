@@ -416,6 +416,12 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>自動檢查更新</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>投放</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>停止投放後，將視窗移到此螢幕並移至前景</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>電視只播放「{0}」，瀏覽器其他聲音留在電腦上。</value>
   </data>

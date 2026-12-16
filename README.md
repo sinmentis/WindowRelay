@@ -27,7 +27,9 @@ After that, the app checks for new versions itself and updates with one click
 2. Open WindowRelay from the tray, pick a window, choose **Another screen**, pick the TV and its sound
    output, and press start.
 3. Move your mouse into the preview to control the TV. Move it out to get back to your screen.
-4. Press **Stop** to put everything back.
+4. Press **Stop** to put everything back. By default, the window returns to the screen where the
+   WindowRelay control window is and comes to the front. Turn off **Return the window to this screen
+   and bring it to the front when casting stops** in Settings to restore its original position instead.
 
 For picture-in-picture, choose **Small window** instead. Hover it for the toolbar; you can crop it,
 change opacity, or Ctrl+click several windows to rotate between them.
@@ -69,9 +71,14 @@ Fullscreen video on a captured tab makes the whole browser window fullscreen, so
 dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 ```
 
+Run the stop-casting tests with `dotnet run --project tests\WindowRelay.Tests\WindowRelay.Tests.csproj -c Release`.
+Add `-- --native` on Windows to include window placement tests.
+
 ## 中文
 在电视上放视频，同时在电脑上干自己的事。选一个窗口投到电视（无边框铺满），只有这个程序的声音走电视；
 在自己屏幕的预览画面里用鼠标操作电视，电视上看不到鼠标。也可以把任意窗口变成置顶小窗。
+停止投屏后，默认将源窗口移回 WindowRelay 控制窗口当前所在的屏幕并置于前台；在设置中关闭
+“停止投屏后，将窗口移到此屏幕并置于前台”，则恢复到投屏前的位置。
 Windows 按程序切换声音。投屏 Chrome 或 Edge 时，WindowRelay 改用浏览器扩展，只把开始投屏时
 显示的标签页声音送到电视，浏览器其他声音留在电脑上：
 

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using OnTopReplica.Native;
 
@@ -61,19 +63,81 @@ namespace OnTopReplica.TvMode {
             }
         }
 
-        public override void RestorePlacement() {
+        public override bool RestorePlacement(Screen returnScreen = null) {
             if (!_placed || !IsAlive)
-                return;
+                return false;
             _placed = false;
 
             var hwnd = _window.Handle;
             WindowMethods.SetWindowLong(hwnd, WindowMethods.WindowLong.Style, _originalStyle);
             WindowMethods.SetWindowLong(hwnd, WindowMethods.WindowLong.ExStyle, _originalExStyle);
-            TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
-                TvModeMethods.SWP_NOSIZE | TvModeMethods.SWP_NOMOVE | TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_FRAMECHANGED);
+            if (!TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
+                TvModeMethods.SWP_NOSIZE | TvModeMethods.SWP_NOMOVE | TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_FRAMECHANGED))
+                Log.Write("Unable to refresh the restored TV window frame (Win32 error {0})", Marshal.GetLastPInvokeError());
 
             var placement = _originalPlacement;
-            TvModeMethods.SetWindowPlacement(hwnd, ref placement);
+            bool restored = TvModeMethods.SetWindowPlacement(hwnd, ref placement);
+            if (!restored)
+                Log.Write("Unable to restore the TV window placement (Win32 error {0})", Marshal.GetLastPInvokeError());
+
+            if (returnScreen == null)
+                return restored;
+
+            return MoveToScreen(hwnd, returnScreen, restored);
+        }
+
+        private bool MoveToScreen(IntPtr hwnd, Screen target, bool restored) {
+            bool maximize = _originalPlacement.ShowCmd == TvModeMethods.SW_SHOWMAXIMIZED;
+            if (VirtualMouseMethods.IsIconic(hwnd)) {
+                TvModeMethods.ShowWindow(hwnd, TvModeMethods.SW_RESTORE);
+                if (VirtualMouseMethods.IsIconic(hwnd))
+                    Log.Write("Unable to restore the minimized TV window before returning it");
+            }
+
+            if (MaximizedOnTarget(hwnd, target, maximize))
+                return true;
+
+            if (maximize)
+                TvModeMethods.ShowWindow(hwnd, TvModeMethods.SW_RESTORE);
+
+            Rectangle bounds = Rectangle.Empty;
+            if (restored && WindowMethods.GetWindowRect(hwnd, out var rect))
+                bounds = rect.ToRectangle();
+            if (bounds.Width <= 0 || bounds.Height <= 0)
+                bounds = _originalPlacement.NormalPosition.ToRectangle();
+
+            bool onTarget = bounds.Width > 0 && bounds.Height > 0 &&
+                string.Equals(Screen.FromRectangle(bounds).DeviceName, target.DeviceName, StringComparison.OrdinalIgnoreCase);
+            var desired = FitToScreen(bounds, target.WorkingArea, onTarget);
+            if (desired != bounds && !TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, desired.X, desired.Y, desired.Width, desired.Height,
+                TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_NOOWNERZORDER)) {
+                Log.Write("Unable to move the restored TV window to {0} (Win32 error {1})", target.DeviceName, Marshal.GetLastPInvokeError());
+                return false;
+            }
+
+            if (maximize) {
+                TvModeMethods.ShowWindow(hwnd, TvModeMethods.SW_SHOWMAXIMIZED);
+                if (!TvModeMethods.IsZoomed(hwnd))
+                    Log.Write("Unable to maximize the restored TV window on {0}", target.DeviceName);
+            }
+
+            return true;
+        }
+
+        private static bool MaximizedOnTarget(IntPtr hwnd, Screen target, bool maximize) {
+            return maximize && TvModeMethods.IsZoomed(hwnd) && WindowMethods.GetWindowRect(hwnd, out var rect) &&
+                string.Equals(Screen.FromRectangle(rect.ToRectangle()).DeviceName, target.DeviceName, StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal static Rectangle FitToScreen(Rectangle bounds, Rectangle area, bool onTarget) {
+            int width = bounds.Width > 0 ? Math.Min(bounds.Width, area.Width) : Math.Min(800, area.Width);
+            int height = bounds.Height > 0 ? Math.Min(bounds.Height, area.Height) : Math.Min(600, area.Height);
+            if (!onTarget)
+                return new Rectangle(area.Left + (area.Width - width) / 2, area.Top + (area.Height - height) / 2, width, height);
+
+            return new Rectangle(
+                Math.Max(area.Left, Math.Min(bounds.X, area.Right - width)),
+                Math.Max(area.Top, Math.Min(bounds.Y, area.Bottom - height)), width, height);
         }
 
         public override IEnumerable<int> GetAudioProcessIds() {

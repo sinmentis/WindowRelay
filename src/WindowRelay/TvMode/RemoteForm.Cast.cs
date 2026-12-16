@@ -51,6 +51,10 @@ namespace OnTopReplica.TvMode {
 
         /// <summary>Stops casting to the TV and goes back to the setup view, optionally explaining why.</summary>
         public void StopCasting(string reason) {
+            StopCasting(reason, false);
+        }
+
+        private void StopCasting(string reason, bool showRemote) {
             if (_session == null)
                 return;
 
@@ -67,11 +71,13 @@ namespace OnTopReplica.TvMode {
             PinError(reason);
             ReloadLists();
             CastingChanged?.Invoke(this, EventArgs.Empty);
+            if (showRemote)
+                ShowRemote(!session.ShouldFocusWindow);
+            session.FocusRestoredWindow();
         }
 
         private void Session_Ended(object sender, EventArgs e) {
-            StopCasting(Strings.TvModeEnded);
-            ShowRemote();
+            StopCasting(Strings.TvModeEnded, true);
         }
 
         private void ShowCastAudioError() {

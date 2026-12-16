@@ -418,6 +418,12 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Automatisch nach Updates suchen</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Übertragung</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Nach dem Beenden der Übertragung das Fenster auf diesen Bildschirm zurückholen und in den Vordergrund bringen</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Nur der Ton des Tabs „{0}“ läuft auf dem Fernseher. Der Rest des Browsers läuft auf diesem PC.</value>
   </data>

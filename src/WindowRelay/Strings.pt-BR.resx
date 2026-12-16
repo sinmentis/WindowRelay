@@ -421,6 +421,12 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Verificar atualizações automaticamente</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Transmissão</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Ao parar a transmissão, devolver a janela a esta tela e trazê-la para a frente</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Só o som da guia “{0}” toca na TV. O resto do navegador toca neste PC.</value>
   </data>

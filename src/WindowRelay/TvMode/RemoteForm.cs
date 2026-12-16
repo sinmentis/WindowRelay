@@ -390,14 +390,15 @@ namespace OnTopReplica.TvMode {
         }
 
         /// <summary>Brings the window to front, refreshing the lists if idle.</summary>
-        public void ShowRemote() {
+        public void ShowRemote(bool activate = true) {
             if (!Visible)
                 Show();
             if (WindowState == FormWindowState.Minimized)
                 WindowState = FormWindowState.Normal;
             if (!IsActive)
                 ReloadLists();
-            Activate();
+            if (activate)
+                Activate();
         }
 
         /// <summary>Stops whatever is being shown and goes back to the setup view.</summary>

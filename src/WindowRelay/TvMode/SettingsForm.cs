@@ -8,8 +8,8 @@ using OnTopReplica.Theming;
 namespace OnTopReplica.TvMode {
 
     /// <summary>
-    /// Settings: interface language, theme, the two global shortcuts and updates. Language, theme
-    /// and the update toggle apply immediately; shortcuts are saved and re-registered when the form closes.
+    /// Settings: interface language, theme, casting, the two global shortcuts and updates. Language,
+    /// theme and toggles apply immediately; shortcuts are saved and re-registered when the form closes.
     /// </summary>
     sealed class SettingsForm : Form {
 
@@ -43,6 +43,8 @@ namespace OnTopReplica.TvMode {
         readonly ImageList _flags;
         readonly Label _themeLabel;
         readonly ComboBox _theme;
+        readonly Label _castingLabel;
+        readonly CheckBox _returnWindowOnStop;
         readonly Label _hotkeysLabel;
         readonly Label _remoteKeyLabel;
         readonly HotKeyTextBox _remoteKey;
@@ -103,6 +105,18 @@ namespace OnTopReplica.TvMode {
             layout.Controls.Add(_language, 1, row++);
             layout.Controls.Add(_themeLabel = FieldLabel(), 0, row);
             layout.Controls.Add(_theme, 1, row++);
+            _castingLabel = new Label { AutoSize = true, Font = new Font("Segoe UI Semibold", 9.75f), Margin = new Padding(0, 10, 0, 4) };
+            layout.Controls.Add(_castingLabel, 0, row);
+            layout.SetColumnSpan(_castingLabel, 2);
+            row++;
+            _returnWindowOnStop = new CheckBox {
+                AutoSize = true, Checked = Settings.Default.ReturnWindowOnStop, Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 4, 0, 8), MaximumSize = new Size(LogicalToDeviceUnits(380), 0)
+            };
+            _returnWindowOnStop.CheckedChanged += (s, e) => Settings.Default.ReturnWindowOnStop = _returnWindowOnStop.Checked;
+            layout.Controls.Add(_returnWindowOnStop, 0, row);
+            layout.SetColumnSpan(_returnWindowOnStop, 2);
+            row++;
             _hotkeysLabel = new Label { AutoSize = true, Font = new Font("Segoe UI Semibold", 9.75f), Margin = new Padding(0, 10, 0, 4) };
             layout.Controls.Add(_hotkeysLabel, 0, row);
             layout.SetColumnSpan(_hotkeysLabel, 2);
@@ -194,6 +208,8 @@ namespace OnTopReplica.TvMode {
             Text = Strings.SettingsTitle;
             _languageLabel.Text = Strings.SettingsLanguageTitle;
             _themeLabel.Text = Strings.SettingsThemeTitle;
+            _castingLabel.Text = Strings.SettingsCastingTitle;
+            _returnWindowOnStop.Text = Strings.SettingsReturnWindowOnStop;
             _hotkeysLabel.Text = Strings.SettingsHotKeyTitle;
             _remoteKeyLabel.Text = Strings.SettingsHotKeyRemote;
             _pipKeyLabel.Text = Strings.SettingsHotKeyPip;

@@ -240,6 +240,11 @@ namespace OnTopReplica.Properties {
 
         #region TV mode
 
+        public bool ReturnWindowOnStop {
+            get { return _data.ReturnWindowOnStop; }
+            set { _data.ReturnWindowOnStop = value; }
+        }
+
         /// <summary>
         /// Gets the audio endpoint ID remembered for a TV display, or null if none.
         /// An empty string means "do not route audio" was chosen explicitly.
@@ -458,6 +463,7 @@ namespace OnTopReplica.Properties {
             AutoCheckUpdates = true;
             LastUpdateCheckTicks = 0;
             SavedRegions = new List<SerializableRegion>();
+            ReturnWindowOnStop = true;
             TvAudioDevices = new List<SerializableTvAudioDevice>();
             TvPendingAudioResets = new List<SerializableTvAudioReset>();
         }
@@ -504,6 +510,7 @@ namespace OnTopReplica.Properties {
         [DataMember] public bool AutoCheckUpdates;
         [DataMember] public long LastUpdateCheckTicks;
         [DataMember] public List<SerializableRegion> SavedRegions;
+        [DataMember] public bool ReturnWindowOnStop;
         [DataMember] public List<SerializableTvAudioDevice> TvAudioDevices;
         [DataMember] public List<SerializableTvAudioReset> TvPendingAudioResets;
 

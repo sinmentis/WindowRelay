@@ -417,6 +417,12 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Güncellemeleri otomatik denetle</value>
   </data>
+  <data name="SettingsCastingTitle" xml:space="preserve">
+    <value>Yayın</value>
+  </data>
+  <data name="SettingsReturnWindowOnStop" xml:space="preserve">
+    <value>Yayın durduğunda pencereyi bu ekrana geri getir ve öne çıkar</value>
+  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>TV'de yalnızca “{0}” sekmesinin sesi çalıyor. Tarayıcının geri kalanı bu bilgisayarda çalar.</value>
   </data>

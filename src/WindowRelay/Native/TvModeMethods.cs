@@ -16,6 +16,8 @@ namespace OnTopReplica.Native {
         public const long WS_EX_STATICEDGE = 0x00020000L;
         public const long WS_EX_WINDOWEDGE = 0x00000100L;
 
+        public const int SW_SHOWMINIMIZED = 2;
+        public const int SW_SHOWMAXIMIZED = 3;
         public const int SW_RESTORE = 9;
 
         public const uint SWP_NOSIZE = 0x0001;
@@ -23,6 +25,7 @@ namespace OnTopReplica.Native {
         public const uint SWP_NOZORDER = 0x0004;
         public const uint SWP_NOACTIVATE = 0x0010;
         public const uint SWP_FRAMECHANGED = 0x0020;
+        public const uint SWP_SHOWWINDOW = 0x0040;
         public const uint SWP_NOOWNERZORDER = 0x0200;
 
         [StructLayout(LayoutKind.Sequential)]
@@ -58,6 +61,10 @@ namespace OnTopReplica.Native {
         [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static partial bool IsWindow(IntPtr hWnd);
+
+        [LibraryImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool IsZoomed(IntPtr hWnd);
 
         [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]

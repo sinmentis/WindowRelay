@@ -1085,5 +1085,23 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("SettingsAutoUpdate", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Casting.
+        /// </summary>
+        internal static string SettingsCastingTitle {
+            get {
+                return ResourceManager.GetString("SettingsCastingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Return the window to this screen and bring it to the front when casting stops.
+        /// </summary>
+        internal static string SettingsReturnWindowOnStop {
+            get {
+                return ResourceManager.GetString("SettingsReturnWindowOnStop", resourceCulture);
+            }
+        }
     }
 }
