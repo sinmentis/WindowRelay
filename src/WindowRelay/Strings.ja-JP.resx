@@ -504,4 +504,13 @@
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows で WindowRelay の自動起動が無効になっています。Windows のスタートアップ アプリ設定で有効にしてください。</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>WindowRelay を支援する</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>ご支援は、この無料のオープンソースアプリの開発を続ける力になります。</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Ko-fi でコーヒーをおごる</value>
+  </data>
 </root>

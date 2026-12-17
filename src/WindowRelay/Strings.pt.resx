@@ -505,4 +505,13 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>O Windows desativou o arranque do WindowRelay. Ative-o nas definições de aplicações de arranque do Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Apoia o WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>O teu apoio ajuda a manter esta aplicação gratuita e de código aberto.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Oferece-me um café no Ko-fi</value>
+  </data>
 </root>

@@ -504,4 +504,13 @@
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows отключила автозапуск WindowRelay. Включите его в настройках автозагрузки Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Поддержать WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Ваша поддержка помогает развивать это бесплатное приложение с открытым исходным кодом.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Угостите меня кофе на Ko-fi</value>
+  </data>
 </root>

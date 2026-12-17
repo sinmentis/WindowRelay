@@ -505,4 +505,13 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows ha desactivado el inicio automático de WindowRelay. Actívalo en las aplicaciones de inicio de la configuración de Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Apoya a WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Tu apoyo ayuda a mantener esta aplicación gratuita y de código abierto.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Invítame a un café en Ko-fi</value>
+  </data>
 </root>

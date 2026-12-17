@@ -505,4 +505,13 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows hat den Autostart von WindowRelay deaktiviert. Aktivieren Sie ihn in den Windows-Einstellungen unter Autostart.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>WindowRelay unterstützen</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Deine Unterstützung hilft, diese kostenlose Open-Source-App weiterzuentwickeln.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Spendier mir einen Kaffee auf Ko-fi</value>
+  </data>
 </root>

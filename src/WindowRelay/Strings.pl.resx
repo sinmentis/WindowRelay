@@ -504,4 +504,13 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>System Windows wyłączył uruchamianie WindowRelay. Włącz je w ustawieniach aplikacji startowych systemu Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Wesprzyj WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Twoje wsparcie pomaga rozwijać tę darmową aplikację z otwartym kodem źródłowym.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Postaw mi kawę na Ko-fi</value>
+  </data>
 </root>

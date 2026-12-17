@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Json;
@@ -183,6 +184,7 @@ static class Program {
     static void NativePlacement() {
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         SettingsUi();
+        AboutSupportUi();
         var target = Screen.PrimaryScreen;
         var area = target.WorkingArea;
         var bounds = new Rectangle(area.Left + 70, area.Top + 70, Math.Min(400, area.Width - 140), Math.Min(300, area.Height - 140));
@@ -265,7 +267,7 @@ static class Program {
         try {
             Settings.Default.ReturnWindowOnStop = false;
             using var form = new SettingsForm();
-            var checkbox = FindCheckbox(form, Strings.SettingsReturnWindowOnStop);
+            var checkbox = FindControl<CheckBox>(form, Strings.SettingsReturnWindowOnStop);
             Equal(false, checkbox.Checked, "settings checkbox reflects off");
             Equal(true, checkbox.MaximumSize.Width > 0, "settings checkbox supports wrapping");
             checkbox.Checked = true;
@@ -277,7 +279,7 @@ static class Program {
         WithTestStartupRegistry((registry, startup) => {
             using var form = new SettingsForm(startup) { Opacity = 0 };
             form.Show();
-            var checkbox = FindCheckbox(form, Strings.SettingsAutoStart);
+            var checkbox = FindControl<CheckBox>(form, Strings.SettingsAutoStart);
             Equal(true, checkbox?.Enabled, "the startup toggle is available");
             Equal(false, checkbox.Checked, "startup toggle reflects missing registration");
             checkbox.Checked = true;
@@ -295,11 +297,35 @@ static class Program {
         });
     }
 
-    static CheckBox FindCheckbox(Control parent, string text) {
+    static void AboutSupportUi() {
+        var previousCulture = Strings.Culture;
+        try {
+            foreach (var culture in new[] { "en-US", "zh-CN", "de-DE" }) {
+                Strings.Culture = CultureInfo.GetCultureInfo(culture);
+                string opened = null;
+                using var form = new AboutForm(url => opened = url) { Opacity = 0 };
+                form.Show();
+                Equal(null, opened, "opening About does not open Ko-fi");
+                var button = FindControl<Button>(form, Strings.AboutSupportButton);
+                Equal(true, button?.CanSelect, $"the {culture} support action is keyboard accessible");
+                Equal(false, button == form.AcceptButton, "the support action is not the default dialog action");
+                var bounds = form.RectangleToClient(button.RectangleToScreen(button.ClientRectangle));
+                Equal(true, form.ClientRectangle.Contains(bounds), $"the {culture} support action fits in About");
+                button.PerformClick();
+                Equal("https://ko-fi.com/sinmentis", opened, "the About support action opens the README's Ko-fi page");
+                form.Close();
+            }
+        }
+        finally {
+            Strings.Culture = previousCulture;
+        }
+    }
+
+    static T FindControl<T>(Control parent, string text) where T : Control {
         foreach (Control child in parent.Controls) {
-            if (child is CheckBox checkbox && checkbox.Text == text)
-                return checkbox;
-            var match = FindCheckbox(child, text);
+            if (child is T control && control.Text == text)
+                return control;
+            var match = FindControl<T>(child, text);
             if (match != null)
                 return match;
         }

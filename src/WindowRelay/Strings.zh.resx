@@ -505,4 +505,13 @@
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows 已禁用 WindowRelay 自启。请前往 Windows 设置 → 应用 → 启动，启用 WindowRelay。</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>支持 WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>你的支持能让这个免费开源项目继续开发。</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>在 Ko-fi 请我喝杯咖啡</value>
+  </data>
 </root>

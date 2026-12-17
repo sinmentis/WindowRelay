@@ -508,4 +508,13 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>O Windows desativou a inicialização do WindowRelay. Ative-o nas configurações de aplicativos de inicialização do Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Apoie o WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Seu apoio ajuda a manter este aplicativo gratuito e de código aberto.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Pague um café para mim no Ko-fi</value>
+  </data>
 </root>

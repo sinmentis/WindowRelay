@@ -399,4 +399,13 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows on poistanut WindowRelayn automaattisen käynnistyksen käytöstä. Ota se käyttöön Windowsin käynnistyssovellusten asetuksissa.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Tue WindowRelayta</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Tukesi auttaa jatkamaan tämän ilmaisen avoimen lähdekoodin sovelluksen kehitystä.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Tarjoa minulle kahvi Ko-fissa</value>
+  </data>
 </root>

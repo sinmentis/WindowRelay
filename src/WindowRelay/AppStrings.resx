@@ -123,6 +123,9 @@
   <data name="AuthorWebsite" xml:space="preserve">
     <value>http://lorenz.klopfenstein.net</value>
   </data>
+  <data name="KoFiLink" xml:space="preserve">
+    <value>https://ko-fi.com/sinmentis</value>
+  </data>
   <data name="LatestCommitsLink" xml:space="preserve">
     <value>https://github.com/sinmentis/WindowRelay/commits</value>
   </data>

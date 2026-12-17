@@ -1,5 +1,7 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Windows.Forms;
 using OnTopReplica.Properties;
@@ -15,13 +17,20 @@ namespace OnTopReplica.TvMode {
         readonly Label _name;
         readonly Label _version;
         readonly Label _tagline;
+        readonly SupportCard _support;
+        readonly Label _supportTitle;
+        readonly Label _supportDescription;
+        readonly FluentButton _supportButton;
         readonly LinkLabel _projectLink;
         readonly LinkLabel _updatesLink;
         readonly LinkLabel _licenseLink;
         readonly LinkLabel _creditsLink;
         readonly Button _close;
 
-        public AboutForm() {
+        public AboutForm() : this(Shell.Execute) {
+        }
+
+        internal AboutForm(Action<string> openSupport) {
             Icon = Resources.new_flat_icon;
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScaleDimensions = new SizeF(96f, 96f);
@@ -35,6 +44,7 @@ namespace OnTopReplica.TvMode {
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
 
             const int width = 380;
+            const int supportInset = 14;
             var layout = new FlowLayoutPanel {
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
@@ -46,6 +56,33 @@ namespace OnTopReplica.TvMode {
             _name = new Label { AutoSize = true, Text = "WindowRelay", Font = new Font("Segoe UI Semibold", 15f), Margin = new Padding(0) };
             _version = new Label { AutoSize = true, Margin = new Padding(1, 0, 0, 12) };
             _tagline = new Label { AutoSize = true, MaximumSize = new Size(width, 0), Margin = new Padding(0, 0, 0, 14) };
+
+            _support = new SupportCard {
+                FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink, MinimumSize = new Size(width, 0),
+                Padding = new Padding(supportInset, 12, supportInset, 12), Margin = new Padding(0, 0, 0, 16)
+            };
+            var supportTextSize = new Size(width - 2 * supportInset, 0);
+            _supportTitle = new Label {
+                AutoSize = true, MaximumSize = supportTextSize, Font = Fluent.TitleFont, Margin = new Padding(0, 0, 0, 3)
+            };
+            _supportDescription = new Label {
+                AutoSize = true, MaximumSize = supportTextSize, Margin = new Padding(0, 0, 0, 10)
+            };
+            _supportButton = new FluentButton {
+                Glyph = FluentGlyph.Coffee, AutoSize = true, Cursor = Cursors.Hand, Margin = Padding.Empty
+            };
+            _supportButton.Click += (s, e) => {
+                try {
+                    openSupport(AppStrings.KoFiLink);
+                }
+                catch (Win32Exception ex) {
+                    Log.WriteException("Unable to open the Ko-fi page", ex);
+                    MessageBox.Show(this, AppStrings.KoFiLink + "\n\n" + ex.Message,
+                        Strings.AboutSupportTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            };
+            _support.Controls.AddRange(new Control[] { _supportTitle, _supportDescription, _supportButton });
 
             _projectLink = NewLink(AppStrings.ApplicationWebsite);
             _updatesLink = NewLink(null);
@@ -65,7 +102,7 @@ namespace OnTopReplica.TvMode {
             CancelButton = _close;
 
             layout.Controls.AddRange(new Control[] {
-                _name, _version, _tagline,
+                _name, _version, _tagline, _support,
                 _projectLink, _updatesLink, _licenseLink, _creditsLink,
                 buttonRow
             });
@@ -131,8 +168,8 @@ namespace OnTopReplica.TvMode {
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
             LayoutCloseButton();
-            ThemeManager.ApplyTheme(this);
-            _version.ForeColor = ThemeManager.IsDark ? Color.FromArgb(170, 170, 170) : SystemColors.GrayText;
+            ApplyTheme();
+            ActiveControl = _close;
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e) {
@@ -150,6 +187,9 @@ namespace OnTopReplica.TvMode {
             Text = Strings.AboutTitle;
             _version.Text = string.Format(Strings.AboutVersion, Application.ProductVersion);
             _tagline.Text = Strings.AboutTagline;
+            _supportTitle.Text = Strings.AboutSupportTitle;
+            _supportDescription.Text = Strings.AboutSupportDescription;
+            _supportButton.Text = Strings.AboutSupportButton;
             _projectLink.Text = Strings.AboutProjectPage;
             _updatesLink.Text = Strings.UpdateCheck;
             _licenseLink.Text = Strings.AboutDividerLicense + ": " + Strings.AboutLicenseContent;
@@ -164,8 +204,42 @@ namespace OnTopReplica.TvMode {
         }
 
         private void ThemeManager_ThemeChanged(object sender, EventArgs e) {
+            ApplyTheme();
+        }
+
+        private void ApplyTheme() {
             ThemeManager.ApplyTheme(this);
-            _version.ForeColor = ThemeManager.IsDark ? Color.FromArgb(170, 170, 170) : SystemColors.GrayText;
+            _version.ForeColor = Fluent.SecondaryText;
+            bool dark = ThemeManager.IsDark;
+            var coral = dark ? Color.FromArgb(255, 158, 149) : Color.FromArgb(171, 49, 61);
+            _support.BackColor = Fluent.Mix(Fluent.CardBackground, coral, dark ? 0.09f : 0.05f);
+            _support.Outline = Fluent.Mix(Fluent.CardBorder, coral, 0.28f);
+            _supportDescription.ForeColor = Fluent.Mix(Fluent.SecondaryText, coral, 0.12f);
+            _supportButton.GlyphColor = coral;
+            _support.Invalidate(true);
+        }
+
+        sealed class SupportCard : FlowLayoutPanel {
+
+            public Color Outline { get; set; }
+
+            public SupportCard() {
+                DoubleBuffered = true;
+                ResizeRedraw = true;
+            }
+
+            protected override void OnPaintBackground(PaintEventArgs e) {
+                using (var brush = new SolidBrush(Parent.BackColor))
+                    e.Graphics.FillRectangle(brush, e.ClipRectangle);
+                if (Width <= 1 || Height <= 1)
+                    return;
+
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                var bounds = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
+                int radius = LogicalToDeviceUnits(10);
+                Fluent.FillRound(e.Graphics, BackColor, bounds, radius);
+                Fluent.StrokeRound(e.Graphics, Outline, 1f, bounds, radius);
+            }
         }
 
     }

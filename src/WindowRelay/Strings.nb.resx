@@ -504,4 +504,13 @@ Programmet krever Windows Vista Home Premium eller nyere.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows har deaktivert oppstart av WindowRelay. Aktiver den i innstillingene for oppstartsapper i Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Støtt WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Din støtte bidrar til å videreutvikle denne gratisappen med åpen kildekode.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Spander en kaffe på meg på Ko-fi</value>
+  </data>
 </root>

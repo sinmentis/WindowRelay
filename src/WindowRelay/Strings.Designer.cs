@@ -103,6 +103,33 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("AboutVersion", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Support WindowRelay.
+        /// </summary>
+        internal static string AboutSupportTitle {
+            get {
+                return ResourceManager.GetString("AboutSupportTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up the localized description for supporting WindowRelay.
+        /// </summary>
+        internal static string AboutSupportDescription {
+            get {
+                return ResourceManager.GetString("AboutSupportDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Buy me a coffee on Ko-fi.
+        /// </summary>
+        internal static string AboutSupportButton {
+            get {
+                return ResourceManager.GetString("AboutSupportButton", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to &apos;Desktop Composition&apos; is not enabled..

@@ -77,6 +77,15 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("AuthorWebsite", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to https://ko-fi.com/sinmentis.
+        /// </summary>
+        internal static string KoFiLink {
+            get {
+                return ResourceManager.GetString("KoFiLink", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to https://github.com/sinmentis/WindowRelay/commits.

@@ -588,7 +588,7 @@ namespace OnTopReplica.TvMode {
                 ApplySavedOpacity();
         }
 
-        private void OpenSettings() {
+        internal void OpenSettings() {
             SuspendHotKeys();
             try {
                 using (var form = new SettingsForm()) {
@@ -602,7 +602,7 @@ namespace OnTopReplica.TvMode {
             }
         }
 
-        private void OpenAbout() {
+        internal void OpenAbout() {
             using (var form = new AboutForm())
                 ShowModal(form);
         }
@@ -612,6 +612,8 @@ namespace OnTopReplica.TvMode {
         /// it would leave the whole window disabled with no way to close the dialog.
         /// </summary>
         private void ShowModal(Form dialog) {
+            if (!Visible || WindowState == FormWindowState.Minimized)
+                dialog.StartPosition = FormStartPosition.CenterScreen;
             dialog.TopMost = TopMost;
             dialog.Shown += (s, e) => dialog.Activate();
             dialog.ShowDialog(this);

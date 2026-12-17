@@ -42,6 +42,8 @@ It is off by default and applies to your Windows account. If you previously adde
 the Windows Startup folder, remove it before using this setting so only one entry controls startup.
 If Windows has disabled the entry, enable WindowRelay under **Windows Settings → Apps → Startup**.
 
+Right-click the tray icon to open **Settings** or **About**, even when the main window is hidden.
+
 ### Sound from just one browser tab (Chrome / Edge)
 Windows can switch sound per app, not per tab. For Chrome and Edge, WindowRelay uses its browser
 extension instead, so only the tab shown when the cast starts plays on the TV. The rest of the
@@ -111,7 +113,7 @@ WindowRelay 免费开源。觉得好用的话，欢迎在 [Ko-fi](https://ko-fi.
 
 ## Support
 WindowRelay is free and open source. If it's useful to you, you can
-[buy me a coffee on Ko-fi](https://ko-fi.com/sinmentis).
+[buy me a coffee on Ko-fi](https://ko-fi.com/sinmentis) from the app's **About** dialog or the link below.
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sinmentis)
 

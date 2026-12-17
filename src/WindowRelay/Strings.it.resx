@@ -505,4 +505,13 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows ha disattivato l'avvio automatico di WindowRelay. Attivalo nelle impostazioni delle app di avvio di Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Sostieni WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Il tuo sostegno aiuta a portare avanti questa app gratuita e open source.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Offrimi un caffè su Ko-fi</value>
+  </data>
 </root>

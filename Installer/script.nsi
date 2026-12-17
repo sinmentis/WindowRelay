@@ -67,7 +67,7 @@ Function RegisterApplication
 	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayName" "WindowRelay"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$\"$INSTDIR\WindowRelay.exe$\""
 	WriteRegStr HKCU "${REG_UNINSTALL}" "Publisher" "WindowRelay contributors"
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "2.4.6"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "2.4.7"
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "EstimatedSize" 992 ;KB
 	WriteRegStr HKCU "${REG_UNINSTALL}" "HelpLink" "${WEBSITE_LINK}"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "URLInfoAbout" "${WEBSITE_LINK}"

@@ -505,4 +505,13 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows has disabled WindowRelay at sign-in. Turn it on in Windows Settings → Apps → Startup.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Support WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Your support helps keep this free, open-source app going.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Buy me a coffee on Ko-fi</value>
+  </data>
 </root>

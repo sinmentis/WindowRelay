@@ -503,4 +503,13 @@
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows 已停用 WindowRelay 的自動啟動。請在 Windows 設定的「應用程式 → 啟動」中啟用它。</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>支持 WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>你的支持能讓這個免費開源專案持續開發。</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>在 Ko-fi 請我喝杯咖啡</value>
+  </data>
 </root>

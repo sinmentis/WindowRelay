@@ -504,4 +504,13 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows zakázal automatické spouštění WindowRelay. Povolte jej v nastavení aplikací po spuštění systému Windows.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>Podpořte WindowRelay</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Vaše podpora pomáhá s vývojem této bezplatné aplikace s otevřeným zdrojovým kódem.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Pozvěte mě na kávu na Ko-fi</value>
+  </data>
 </root>

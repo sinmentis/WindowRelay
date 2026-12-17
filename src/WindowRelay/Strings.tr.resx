@@ -504,4 +504,13 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="SettingsAutoStartBlocked" xml:space="preserve">
     <value>Windows, WindowRelay'in başlangıçta açılmasını devre dışı bıraktı. Windows Ayarları'ndaki Başlangıç uygulamalarından etkinleştirin.</value>
   </data>
+  <data name="AboutSupportTitle" xml:space="preserve">
+    <value>WindowRelay'i destekle</value>
+  </data>
+  <data name="AboutSupportDescription" xml:space="preserve">
+    <value>Desteğiniz bu ücretsiz ve açık kaynaklı uygulamanın gelişmesine yardımcı olur.</value>
+  </data>
+  <data name="AboutSupportButton" xml:space="preserve">
+    <value>Ko-fi'de bana bir kahve ısmarla</value>
+  </data>
 </root>

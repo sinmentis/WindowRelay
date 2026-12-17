@@ -16,6 +16,8 @@ namespace OnTopReplica.TvMode {
         readonly ToolStripMenuItem _openItem;
         readonly ToolStripMenuItem _updateItem;
         readonly ToolStripMenuItem _tabAudioItem;
+        readonly ToolStripMenuItem _settingsItem;
+        readonly ToolStripMenuItem _aboutItem;
         readonly ToolStripMenuItem _exitItem;
         readonly RemoteForm _remote;
         readonly Timer _updateTimer;
@@ -37,9 +39,14 @@ namespace OnTopReplica.TvMode {
             _stopItem = new ToolStripMenuItem(null, null, (s, e) => _remote.Stop());
             _updateItem = new ToolStripMenuItem(null, null, (s, e) => ShowUpdate());
             _tabAudioItem = new ToolStripMenuItem(null, null, (s, e) => ShowTabAudioSetup());
+            _settingsItem = new ToolStripMenuItem(null, null, (s, e) => _remote.OpenSettings());
+            _aboutItem = new ToolStripMenuItem(null, null, (s, e) => _remote.OpenAbout());
             _exitItem = new ToolStripMenuItem(null, null, (s, e) => Exit());
             _menu = new ContextMenuStrip();
-            _menu.Items.AddRange(new ToolStripItem[] { _openItem, _stopItem, new ToolStripSeparator(), _tabAudioItem, _updateItem, _exitItem });
+            _menu.Items.AddRange(new ToolStripItem[] {
+                _openItem, _stopItem, new ToolStripSeparator(),
+                _settingsItem, _tabAudioItem, _updateItem, _aboutItem, new ToolStripSeparator(), _exitItem
+            });
             ThemeManager.ApplyMenuRenderer(_menu);
             ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
 
@@ -84,6 +91,8 @@ namespace OnTopReplica.TvMode {
                 : Strings.UpdateCheck;
             _updateItem.Font = _pendingUpdate != null ? _openItem.Font : null;
             _tabAudioItem.Text = Strings.TrayTabAudio;
+            _settingsItem.Text = Strings.MenuSettings;
+            _aboutItem.Text = Strings.MenuAbout;
             _exitItem.Text = Strings.TrayExit;
         }
 

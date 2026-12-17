@@ -15,7 +15,8 @@ namespace OnTopReplica.Theming {
         Search,
         Pin,
         PinFilled,
-        Close
+        Close,
+        Coffee
     }
 
     /// <summary>
@@ -153,6 +154,15 @@ namespace OnTopReplica.Theming {
                     case FluentGlyph.Close:
                         g.DrawLine(pen, 4f, 4f, 12f, 12f);
                         g.DrawLine(pen, 12f, 4f, 4f, 12f);
+                        break;
+
+                    case FluentGlyph.Coffee:
+                        g.DrawArc(pen, 8.5f, 6f, 5.5f, 4.5f, -90f, 180f);
+                        using (var cup = RoundRect(new RectangleF(2.5f, 5.5f, 8.75f, 6.25f), 2f))
+                            g.DrawPath(pen, cup);
+                        g.DrawLine(pen, 2f, 14f, 11.75f, 14f);
+                        g.DrawLine(pen, 5f, 1.65f, 5f, 3.25f);
+                        g.DrawLine(pen, 8.5f, 1.65f, 8.5f, 3.25f);
                         break;
                 }
             }
