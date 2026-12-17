@@ -312,6 +312,12 @@ Programmet kræver Windows Vista Home Premium eller nyere.</value>
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Klik i et felt, og tryk på genvejen; Backspace rydder den. Genveje virker, selv når appen kører i baggrunden.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Ikke tildelt</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Vis et hvilket som helst vindue i fuld skærm på en anden skærm – et tv, en projektor eller en skærm – eller i et lille vindue, der altid er øverst, mens du arbejder videre.</value>
   </data>

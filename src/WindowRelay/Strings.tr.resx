@@ -312,6 +312,12 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Bir kutuya tıklayıp kısayola basın; Backspace temizler. Kısayollar uygulama arka plandayken de çalışır.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Atanmamış</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Çalışmaya devam ederken herhangi bir pencereyi başka bir ekranda – TV, projektör veya monitör – tam ekran ya da her zaman üstte kalan küçük bir pencerede gösterin.</value>
   </data>

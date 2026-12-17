@@ -311,6 +311,12 @@
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>點擊輸入框後按下快速鍵；按退格鍵清除。程式在背景時快速鍵同樣有效。</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>取消綁定</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>未綁定</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>把任意視窗鋪滿到另一塊螢幕（電視、投影機、顯示器），或放進本螢幕一個置頂小視窗，同時不耽誤你做自己的事。</value>
   </data>

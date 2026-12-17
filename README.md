@@ -43,6 +43,8 @@ the Windows Startup folder, remove it before using this setting so only one entr
 If Windows has disabled the entry, enable WindowRelay under **Windows Settings → Apps → Startup**.
 
 Right-click the tray icon to open **Settings** or **About**, even when the main window is hidden.
+Under **Settings → Hot keys**, select **Unbind** next to either shortcut to disable it.
+Close Settings to save the change. To rebind it, select the shortcut field and press a new combination.
 
 ### Sound from just one browser tab (Chrome / Edge)
 Windows can switch sound per app, not per tab. For Chrome and Edge, WindowRelay uses its browser
@@ -91,6 +93,7 @@ Add `-- --native` on Windows to include window placement tests.
 “停止投屏后，将窗口移到此屏幕并置于前台”，则恢复到投屏前的位置。
 在设置中开启“登录 Windows 时启动 WindowRelay”即可自启，默认关闭，仅对当前 Windows 账户生效。
 如果之前手动在 Windows 启动文件夹添加过快捷方式，请先移除它，避免两处分别控制自启。
+在“设置 → 快捷键”中，点击任一快捷键旁的“取消绑定”，关闭设置后即保存。点击输入框可重新设置。
 Windows 按程序切换声音。投屏 Chrome 或 Edge 时，WindowRelay 改用浏览器扩展，只把开始投屏时
 显示的标签页声音送到电视，浏览器其他声音留在电脑上：
 

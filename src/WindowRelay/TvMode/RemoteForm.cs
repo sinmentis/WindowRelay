@@ -593,8 +593,12 @@ namespace OnTopReplica.TvMode {
             try {
                 using (var form = new SettingsForm()) {
                     ShowModal(form);
-                    Settings.Default.HotKeyShowHide = form.RemoteHotKey ?? string.Empty;
-                    Settings.Default.HotKeyCloneCurrent = form.PipHotKey ?? string.Empty;
+                    var settings = Settings.Default;
+                    if (settings.HotKeyShowHide != form.RemoteHotKey || settings.HotKeyCloneCurrent != form.PipHotKey) {
+                        settings.HotKeyShowHide = form.RemoteHotKey;
+                        settings.HotKeyCloneCurrent = form.PipHotKey;
+                        settings.Save();
+                    }
                 }
             }
             finally {

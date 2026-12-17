@@ -316,6 +316,12 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Clique em uma caixa e pressione o atalho; Backspace apaga. Os atalhos funcionam mesmo com o app em segundo plano.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Não atribuído</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Mostre qualquer janela em tela cheia em outra tela – uma TV, um projetor ou um monitor – ou em uma janela pequena sempre no topo, enquanto continua trabalhando.</value>
   </data>

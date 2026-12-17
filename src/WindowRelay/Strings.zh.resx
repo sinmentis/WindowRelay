@@ -313,6 +313,12 @@
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>点击输入框后按下快捷键；按退格键清除。程序在后台时快捷键同样有效。</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>取消绑定</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>未绑定</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>把任意窗口铺满到另一块屏幕（电视、投影仪、显示器），或放进本屏一个置顶小窗，同时不耽误你干自己的事。</value>
   </data>

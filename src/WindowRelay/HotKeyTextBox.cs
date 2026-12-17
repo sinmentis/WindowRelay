@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -7,6 +6,35 @@ using System.Windows.Forms;
 namespace OnTopReplica {
     
     class HotKeyTextBox : TextBox {
+
+        string _shortcut = string.Empty;
+        string _unboundText = string.Empty;
+
+        public event EventHandler ShortcutChanged;
+
+        public string Shortcut {
+            get { return _shortcut; }
+            set {
+                var shortcut = value ?? string.Empty;
+                if (_shortcut == shortcut)
+                    return;
+                _shortcut = shortcut;
+                UpdateText();
+                ShortcutChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public string UnboundText {
+            get { return _unboundText; }
+            set {
+                _unboundText = value;
+                UpdateText();
+            }
+        }
+
+        private void UpdateText() {
+            Text = _shortcut.Length == 0 ? _unboundText : _shortcut;
+        }
 
         protected override void OnCreateControl() {
             ReadOnly = true;
@@ -31,8 +59,14 @@ namespace OnTopReplica {
         };
 
         protected override void OnKeyUp(KeyEventArgs e) {
+            // Tab may have moved focus here on key down.
+            if (e.KeyCode == Keys.Tab && !e.Control && !e.Alt) {
+                base.OnKeyUp(e);
+                return;
+            }
+
             if (CancelKeys.Contains(e.KeyCode)) {
-                Text = string.Empty;
+                Shortcut = string.Empty;
             }
             else if (!IgnoredKeys.Contains(e.KeyCode)) {
                 var sb = new StringBuilder();
@@ -44,7 +78,7 @@ namespace OnTopReplica {
                     sb.Append("[SHIFT]+");
                 sb.Append(e.KeyCode.ToString());
 
-                Text = sb.ToString();
+                Shortcut = sb.ToString();
             }
             
             e.Handled = true;

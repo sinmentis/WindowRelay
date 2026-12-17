@@ -313,6 +313,12 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Fai clic su una casella e premi la scorciatoia; Backspace la cancella. Le scorciatoie funzionano anche quando l'app è in background.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Non assegnata</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Mostra qualsiasi finestra a schermo intero su un altro schermo – una TV, un proiettore o un monitor – o in una piccola finestra sempre in primo piano, mentre continui a lavorare.</value>
   </data>

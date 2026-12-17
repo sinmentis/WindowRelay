@@ -312,6 +312,12 @@
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Щёлкните поле и нажмите сочетание клавиш; Backspace очищает его. Сочетания работают, даже когда программа в фоне.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Не назначено</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Показывайте любое окно во весь экран на другом экране – телевизоре, проекторе или мониторе – или в маленьком окне поверх остальных, не прерывая работу.</value>
   </data>

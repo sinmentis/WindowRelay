@@ -313,6 +313,12 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Klicke in ein Feld und drücke die Tastenkombination; die Rücktaste löscht sie. Tastenkombinationen funktionieren auch, wenn die App im Hintergrund ist.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Nicht belegt</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Zeige ein beliebiges Fenster im Vollbild auf einem anderen Bildschirm – Fernseher, Beamer oder Monitor – oder in einem kleinen Fenster, das immer im Vordergrund bleibt, während du weiterarbeitest.</value>
   </data>

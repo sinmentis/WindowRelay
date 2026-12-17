@@ -52,8 +52,10 @@ namespace OnTopReplica.TvMode {
         readonly Label _hotkeysLabel;
         readonly Label _remoteKeyLabel;
         readonly HotKeyTextBox _remoteKey;
+        readonly Button _unbindRemote;
         readonly Label _pipKeyLabel;
         readonly HotKeyTextBox _pipKey;
+        readonly Button _unbindPip;
         readonly Label _hotkeyHint;
         readonly Label _updatesLabel;
         readonly CheckBox _autoUpdate;
@@ -88,7 +90,7 @@ namespace OnTopReplica.TvMode {
                 Padding = new Padding(18, 16, 18, 14)
             };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 240f));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
             _flags = new ImageList { ImageSize = new Size(16, 16), ColorDepth = ColorDepth.Depth32Bit };
             _language = new ImageComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, IconList = _flags, Margin = new Padding(0, 3, 0, 8) };
@@ -102,8 +104,8 @@ namespace OnTopReplica.TvMode {
             _theme.Items.AddRange(new object[] { string.Empty, string.Empty, string.Empty });
             _theme.SelectedIndexChanged += Theme_Changed;
 
-            _remoteKey = new HotKeyTextBox { Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
-            _pipKey = new HotKeyTextBox { Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
+            _remoteKey = new HotKeyTextBox();
+            _pipKey = new HotKeyTextBox();
 
             _hotkeyHint = new Label { AutoSize = true, MaximumSize = new Size(LogicalToDeviceUnits(380), 0), Margin = new Padding(0, 2, 0, 10) };
             _close = new Button { AutoSize = true, Anchor = AnchorStyles.Right, Margin = new Padding(0, 4, 0, 0), DialogResult = DialogResult.OK };
@@ -147,9 +149,9 @@ namespace OnTopReplica.TvMode {
             layout.SetColumnSpan(_hotkeysLabel, 2);
             row++;
             layout.Controls.Add(_remoteKeyLabel = FieldLabel(), 0, row);
-            layout.Controls.Add(_remoteKey, 1, row++);
+            layout.Controls.Add(HotKeyField(_remoteKey, out _unbindRemote), 1, row++);
             layout.Controls.Add(_pipKeyLabel = FieldLabel(), 0, row);
-            layout.Controls.Add(_pipKey, 1, row++);
+            layout.Controls.Add(HotKeyField(_pipKey, out _unbindPip), 1, row++);
             layout.Controls.Add(_hotkeyHint, 0, row);
             layout.SetColumnSpan(_hotkeyHint, 2);
             row++;
@@ -169,8 +171,8 @@ namespace OnTopReplica.TvMode {
             layout.Controls.Add(_close, 1, row);
             Controls.Add(layout);
 
-            _remoteKey.Text = Settings.Default.HotKeyShowHide;
-            _pipKey.Text = Settings.Default.HotKeyCloneCurrent;
+            _remoteKey.Shortcut = Settings.Default.HotKeyShowHide;
+            _pipKey.Shortcut = Settings.Default.HotKeyCloneCurrent;
             LoadSelections();
             ApplyStrings();
 
@@ -179,9 +181,9 @@ namespace OnTopReplica.TvMode {
         }
 
         /// <summary>The shortcuts as edited (applied by the owner after closing).</summary>
-        public string RemoteHotKey { get { return _remoteKey.Text; } }
+        public string RemoteHotKey { get { return _remoteKey.Shortcut; } }
 
-        public string PipHotKey { get { return _pipKey.Text; } }
+        public string PipHotKey { get { return _pipKey.Shortcut; } }
 
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
@@ -208,6 +210,34 @@ namespace OnTopReplica.TvMode {
 
         private static Label FieldLabel() {
             return new Label { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 3, 14, 8) };
+        }
+
+        private TableLayoutPanel HotKeyField(HotKeyTextBox key, out Button unbind) {
+            var row = new TableLayoutPanel {
+                ColumnCount = 2, RowCount = 1, Dock = DockStyle.Fill,
+                AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                MinimumSize = new Size(240, 0), Margin = new Padding(0, 0, 0, 6)
+            };
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
+            key.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            key.MinimumSize = new Size(LogicalToDeviceUnits(140), 0);
+            key.Margin = new Padding(0, 0, 8, 0);
+            var button = new FluentButton { AutoSize = true, Enabled = false, Margin = Padding.Empty };
+            button.Click += (s, e) => key.Shortcut = string.Empty;
+            key.ShortcutChanged += (s, e) => button.Enabled = key.Shortcut.Length > 0;
+            row.Controls.Add(key, 0, 0);
+            row.Controls.Add(button, 1, 0);
+            unbind = button;
+            return row;
+        }
+
+        private static void ApplyHotKeyStrings(string label, HotKeyTextBox key, Button unbind) {
+            key.AccessibleName = label;
+            key.UnboundText = Strings.SettingsHotKeyUnbound;
+            unbind.Text = Strings.SettingsHotKeyUnbind;
+            unbind.AccessibleName = $"{unbind.Text}: {label}";
         }
 
         private void LoadSelections() {
@@ -246,6 +276,8 @@ namespace OnTopReplica.TvMode {
             _hotkeysLabel.Text = Strings.SettingsHotKeyTitle;
             _remoteKeyLabel.Text = Strings.SettingsHotKeyRemote;
             _pipKeyLabel.Text = Strings.SettingsHotKeyPip;
+            ApplyHotKeyStrings(_remoteKeyLabel.Text, _remoteKey, _unbindRemote);
+            ApplyHotKeyStrings(_pipKeyLabel.Text, _pipKey, _unbindPip);
             _hotkeyHint.Text = Strings.SettingsHotKeyHint;
             _updatesLabel.Text = Strings.SettingsUpdatesTitle;
             _autoUpdate.Text = Strings.SettingsAutoUpdate;

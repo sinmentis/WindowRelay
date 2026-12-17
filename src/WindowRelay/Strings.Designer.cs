@@ -798,6 +798,24 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("SettingsHotKeyHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unbind.
+        /// </summary>
+        internal static string SettingsHotKeyUnbind {
+            get {
+                return ResourceManager.GetString("SettingsHotKeyUnbind", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Not bound.
+        /// </summary>
+        internal static string SettingsHotKeyUnbound {
+            get {
+                return ResourceManager.GetString("SettingsHotKeyUnbound", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Show any window on a TV or in a small always-on-top window while you keep working..

@@ -313,6 +313,12 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>Click a box and press the shortcut; Backspace clears it. Shortcuts work even when the app is in the background.</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>Unbind</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>Not bound</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Show any window full screen on another screen – a TV, projector or monitor – or in a small always-on-top window, while you keep working.</value>
   </data>

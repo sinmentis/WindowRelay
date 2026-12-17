@@ -312,6 +312,12 @@
   <data name="SettingsHotKeyHint" xml:space="preserve">
     <value>ボックスをクリックしてショートカットを押します。Backspace で消去。アプリがバックグラウンドでもショートカットは使えます。</value>
   </data>
+  <data name="SettingsHotKeyUnbind" xml:space="preserve">
+    <value>解除</value>
+  </data>
+  <data name="SettingsHotKeyUnbound" xml:space="preserve">
+    <value>未割り当て</value>
+  </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>作業を続けながら、どのウィンドウでも別の画面 – テレビ、プロジェクター、モニター – に全画面表示したり、常に手前の小さいウィンドウに表示したりできます。</value>
   </data>

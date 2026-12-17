@@ -184,6 +184,7 @@ static class Program {
     static void NativePlacement() {
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         SettingsUi();
+        HotKeyUnbindingUi();
         AboutSupportUi();
         var target = Screen.PrimaryScreen;
         var area = target.WorkingArea;
@@ -295,6 +296,60 @@ static class Program {
             Equal(StartupRegistration.State.Blocked, startup.Read(), "the startup entry can be enabled in Windows");
             form.Close();
         });
+    }
+
+    static void HotKeyUnbindingUi() {
+        const string remoteBinding = "[CTRL]+[SHIFT]+F11";
+        const string pipBinding = "[CTRL]+[SHIFT]+F10";
+        var settings = Settings.Default;
+        var originalRemote = settings.HotKeyShowHide;
+        var originalPip = settings.HotKeyCloneCurrent;
+        try {
+            settings.HotKeyShowHide = remoteBinding;
+            settings.HotKeyCloneCurrent = pipBinding;
+            WithTestStartupRegistry((_, startup) => {
+                using var form = new SettingsForm(startup) { Opacity = 0 };
+                form.Show();
+                var remote = FindControl<HotKeyTextBox>(form, remoteBinding);
+                var pip = FindControl<HotKeyTextBox>(form, pipBinding);
+                var unbindRemote = FindControl<Button>(remote.Parent, Strings.SettingsHotKeyUnbind);
+                var unbindPip = FindControl<Button>(pip.Parent, Strings.SettingsHotKeyUnbind);
+                Equal(true, unbindRemote?.CanSelect, "the remote shortcut has a keyboard-accessible unbind button");
+                Equal(true, unbindPip?.CanSelect, "the picture-in-picture shortcut can be unbound separately");
+
+                unbindRemote.PerformClick();
+                Equal(string.Empty, form.RemoteHotKey, "unbinding clears the value, not just its display");
+                Equal(pipBinding, form.PipHotKey, "unbinding one shortcut leaves the other intact");
+                Equal(Strings.SettingsHotKeyUnbound, remote.Text, "the field shows its unbound state");
+                Equal(false, unbindRemote.Enabled, "the unbind action is unavailable when already unbound");
+
+                const uint wmKeyUp = 0x0101;
+                MessagingMethods.SendMessage(remote.Handle, wmKeyUp, (IntPtr)Keys.Tab, IntPtr.Zero);
+                Equal(string.Empty, form.RemoteHotKey, "tab navigation does not bind Tab to an empty field");
+                MessagingMethods.SendMessage(remote.Handle, wmKeyUp, (IntPtr)Keys.F9, IntPtr.Zero);
+                Equal(true, form.RemoteHotKey.EndsWith("F9", StringComparison.Ordinal), "an unbound field accepts a replacement");
+                Equal(true, unbindRemote.Enabled, "the replacement can be unbound");
+                MessagingMethods.SendMessage(remote.Handle, wmKeyUp, (IntPtr)Keys.Back, IntPtr.Zero);
+                Equal(string.Empty, form.RemoteHotKey, "Backspace still clears the shortcut");
+                unbindPip.PerformClick();
+
+                using var stream = new MemoryStream();
+                var serializer = new DataContractJsonSerializer(typeof(SettingsData));
+                serializer.WriteObject(stream, new SettingsData {
+                    HotKeyShowHide = form.RemoteHotKey,
+                    HotKeyCloneCurrent = form.PipHotKey
+                });
+                stream.Position = 0;
+                var reloaded = (SettingsData)serializer.ReadObject(stream);
+                Equal(string.Empty, reloaded.HotKeyShowHide, "the remote shortcut stays unbound when settings are reloaded");
+                Equal(string.Empty, reloaded.HotKeyCloneCurrent, "the picture-in-picture shortcut stays unbound when settings are reloaded");
+                form.Close();
+            });
+        }
+        finally {
+            settings.HotKeyShowHide = originalRemote;
+            settings.HotKeyCloneCurrent = originalPip;
+        }
     }
 
     static void AboutSupportUi() {
