@@ -496,4 +496,13 @@
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>设置完成。选好电视的声音输出后，直接开始投屏即可。</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>登录 Windows 时启动 WindowRelay</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>无法访问 Windows 启动设置：{0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows 已禁用 WindowRelay 自启。请前往 Windows 设置 → 应用 → 启动，启用 WindowRelay。</value>
+  </data>
 </root>

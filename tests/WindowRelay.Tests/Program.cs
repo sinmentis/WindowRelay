@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using OnTopReplica;
 using OnTopReplica.Native;
 using OnTopReplica.Properties;
@@ -12,14 +13,20 @@ using OnTopReplica.TvMode;
 
 static class Program {
 
+    const string StartupRunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    const string StartupApprovalKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
+    const string StartupPath = @"C:\Program Files\WindowRelay\WindowRelay.exe";
+    const string StartupCommand = @"""C:\Program Files\WindowRelay\WindowRelay.exe""";
+
     [STAThread]
     static int Main(string[] args) {
         try {
             SettingsDefaults();
             WindowGeometry();
+            StartupRegistrationRoundTrip();
             if (args.Contains("--native"))
                 NativePlacement();
-            Console.WriteLine("WindowRelay stop-casting tests passed.");
+            Console.WriteLine("WindowRelay tests passed.");
             return 0;
         }
         catch (Exception ex) {
@@ -45,6 +52,45 @@ static class Program {
     static SettingsData ReadSettings(string json) {
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
         return (SettingsData)new DataContractJsonSerializer(typeof(SettingsData)).ReadObject(stream);
+    }
+
+    static void StartupRegistrationRoundTrip() {
+        const string other = @"""C:\Portable\WindowRelay.exe""";
+        WithTestStartupRegistry((registry, startup) => {
+            Equal(StartupRegistration.State.Off, startup.Read(), "startup defaults to off");
+            startup.SetEnabled(true);
+            using var run = registry.OpenSubKey(StartupRunKey, writable: true);
+            Equal(StartupCommand, run.GetValue("WindowRelay") as string, "startup registers the quoted desktop command");
+            Equal(StartupRegistration.State.On, startup.Read(), "enabled state persists in Windows");
+            startup.SetEnabled(false);
+            Equal(null, run.GetValue("WindowRelay"), "turning startup off removes the command");
+
+            run.SetValue("WindowRelay", other);
+            Equal(StartupRegistration.State.Off, startup.Read(), "a different copy is not enabled");
+            startup.SetEnabled(false);
+            Equal(other, run.GetValue("WindowRelay") as string, "turning startup off leaves a different copy alone");
+
+            using var approval = registry.CreateSubKey(StartupApprovalKey);
+            byte[] blocked = { 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 };
+            approval.SetValue("WindowRelay", blocked);
+            Equal(StartupRegistration.State.Blocked, startup.SetEnabled(true), "Windows can block an enable request");
+            Equal(StartupCommand, run.GetValue("WindowRelay") as string, "the current copy is listed in Windows Startup apps");
+            Equal(true, blocked.SequenceEqual((byte[])approval.GetValue("WindowRelay")), "enabling in-app does not override Windows approval");
+            Equal(StartupRegistration.State.Blocked, startup.Read(), "reopening the settings still reports blocked");
+            approval.SetValue("WindowRelay", new byte[] { 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 });
+            Equal(StartupRegistration.State.On, startup.Read(), "Windows can approve the existing registration");
+        });
+    }
+
+    static void WithTestStartupRegistry(Action<RegistryKey, StartupRegistration> test) {
+        string testKey = $@"Software\WindowRelay.Tests.Startup.{Guid.NewGuid():N}";
+        try {
+            using var registry = Registry.CurrentUser.CreateSubKey(testKey);
+            test(registry, new StartupRegistration(registry, StartupPath));
+        }
+        finally {
+            Registry.CurrentUser.DeleteSubKeyTree(testKey, throwOnMissingSubKey: false);
+        }
     }
 
     static void WindowGeometry() {
@@ -162,6 +208,25 @@ static class Program {
         finally {
             Settings.Default.ReturnWindowOnStop = previous;
         }
+        WithTestStartupRegistry((registry, startup) => {
+            using var form = new SettingsForm(startup) { Opacity = 0 };
+            form.Show();
+            var checkbox = FindCheckbox(form, Strings.SettingsAutoStart);
+            Equal(true, checkbox?.Enabled, "the startup toggle is available");
+            Equal(false, checkbox.Checked, "startup toggle reflects missing registration");
+            checkbox.Checked = true;
+            using var run = registry.OpenSubKey(StartupRunKey);
+            Equal(StartupCommand, run.GetValue("WindowRelay") as string, "the toggle writes the startup command");
+            checkbox.Checked = false;
+            Equal(null, run.GetValue("WindowRelay"), "the toggle removes the startup command");
+
+            using var approval = registry.CreateSubKey(StartupApprovalKey);
+            approval.SetValue("WindowRelay", new byte[] { 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 });
+            checkbox.Checked = true;
+            Equal(false, checkbox.Checked, "the toggle does not stay on when Windows blocks startup");
+            Equal(StartupRegistration.State.Blocked, startup.Read(), "the startup entry can be enabled in Windows");
+            form.Close();
+        });
     }
 
     static CheckBox FindCheckbox(Control parent, string text) {

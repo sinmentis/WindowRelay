@@ -496,4 +496,13 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Todo listo. Elige la salida de sonido de la TV e inicia la transmisión de este navegador.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Iniciar WindowRelay al iniciar sesión en Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>No se puede acceder a la configuración de inicio de Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows ha desactivado el inicio automático de WindowRelay. Actívalo en las aplicaciones de inicio de la configuración de Windows.</value>
+  </data>
 </root>

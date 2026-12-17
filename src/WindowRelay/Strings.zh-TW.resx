@@ -494,4 +494,13 @@
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>設定完成。選好電視的聲音輸出後，直接開始投放即可。</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>登入 Windows 時啟動 WindowRelay</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>無法存取 Windows 啟動設定：{0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows 已停用 WindowRelay 的自動啟動。請在 Windows 設定的「應用程式 → 啟動」中啟用它。</value>
+  </data>
 </root>

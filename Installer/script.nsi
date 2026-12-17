@@ -11,6 +11,7 @@ RequestExecutionLevel user
 
 # REFS
 !define REG_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowRelay"
+!define REG_AUTOSTART "Software\Microsoft\Windows\CurrentVersion\Run"
 !define START_LINK_DIR "$STARTMENU\Programs\WindowRelay"
 !define START_LINK_RUN "$STARTMENU\Programs\WindowRelay\WindowRelay.lnk"
 !define START_LINK_UNINSTALLER "$STARTMENU\Programs\WindowRelay\Uninstall WindowRelay.lnk"
@@ -66,7 +67,7 @@ Function RegisterApplication
 	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayName" "WindowRelay"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$\"$INSTDIR\WindowRelay.exe$\""
 	WriteRegStr HKCU "${REG_UNINSTALL}" "Publisher" "WindowRelay contributors"
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "2.4.4"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "2.4.5"
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "EstimatedSize" 992 ;KB
 	WriteRegStr HKCU "${REG_UNINSTALL}" "HelpLink" "${WEBSITE_LINK}"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "URLInfoAbout" "${WEBSITE_LINK}"
@@ -91,6 +92,14 @@ FunctionEnd
 Function un.DeregisterApplication
 	;Deregister uninstaller from Add/Remove panel
 	DeleteRegKey HKCU "${REG_UNINSTALL}"
+
+	;Leave the startup entry alone if it points to another copy.
+	SetRegView 64
+	ReadRegStr $R0 HKCU "${REG_AUTOSTART}" "WindowRelay"
+	${If} $R0 == '$\"$INSTDIR\WindowRelay.exe$\"'
+		DeleteRegValue HKCU "${REG_AUTOSTART}" "WindowRelay"
+	${EndIf}
+	SetRegView 32
 
 	;Tab audio native messaging host
 	DeleteRegKey HKCU "Software\Google\Chrome\NativeMessagingHosts\com.sinmentis.windowrelay"

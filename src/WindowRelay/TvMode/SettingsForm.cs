@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
+using System.Security;
 using System.Windows.Forms;
 using OnTopReplica.Properties;
 using OnTopReplica.Theming;
@@ -8,8 +10,7 @@ using OnTopReplica.Theming;
 namespace OnTopReplica.TvMode {
 
     /// <summary>
-    /// Settings: interface language, theme, casting, the two global shortcuts and updates. Language,
-    /// theme and toggles apply immediately; shortcuts are saved and re-registered when the form closes.
+    /// Settings apply immediately, except shortcuts, which are saved and re-registered when the form closes.
     /// </summary>
     sealed class SettingsForm : Form {
 
@@ -43,6 +44,9 @@ namespace OnTopReplica.TvMode {
         readonly ImageList _flags;
         readonly Label _themeLabel;
         readonly ComboBox _theme;
+        readonly StartupRegistration _startup;
+        readonly CheckBox _autoStart;
+        readonly Label _startupStatus;
         readonly Label _castingLabel;
         readonly CheckBox _returnWindowOnStop;
         readonly Label _hotkeysLabel;
@@ -56,8 +60,14 @@ namespace OnTopReplica.TvMode {
         readonly Button _checkNow;
         readonly Button _close;
         bool _loading;
+        StartupRegistration.State? _startupState;
+        string _startupError;
 
-        public SettingsForm() {
+        public SettingsForm() : this(new StartupRegistration()) {
+        }
+
+        internal SettingsForm(StartupRegistration startup) {
+            _startup = startup;
             Icon = Resources.new_flat_icon;
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScaleDimensions = new SizeF(96f, 96f);
@@ -105,6 +115,21 @@ namespace OnTopReplica.TvMode {
             layout.Controls.Add(_language, 1, row++);
             layout.Controls.Add(_themeLabel = FieldLabel(), 0, row);
             layout.Controls.Add(_theme, 1, row++);
+            _autoStart = new CheckBox {
+                AutoSize = true, Enabled = false, Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 4, 0, 8), MaximumSize = new Size(LogicalToDeviceUnits(380), 0)
+            };
+            _autoStart.CheckedChanged += AutoStart_Changed;
+            layout.Controls.Add(_autoStart, 0, row);
+            layout.SetColumnSpan(_autoStart, 2);
+            row++;
+            _startupStatus = new Label {
+                AutoSize = true, Visible = false, Margin = new Padding(0, 0, 0, 8),
+                MaximumSize = new Size(LogicalToDeviceUnits(380), 0)
+            };
+            layout.Controls.Add(_startupStatus, 0, row);
+            layout.SetColumnSpan(_startupStatus, 2);
+            row++;
             _castingLabel = new Label { AutoSize = true, Font = new Font("Segoe UI Semibold", 9.75f), Margin = new Padding(0, 10, 0, 4) };
             layout.Controls.Add(_castingLabel, 0, row);
             layout.SetColumnSpan(_castingLabel, 2);
@@ -161,6 +186,12 @@ namespace OnTopReplica.TvMode {
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
             ThemeManager.ApplyTheme(this);
+            RefreshStartupState();
+        }
+
+        protected override void OnActivated(EventArgs e) {
+            base.OnActivated(e);
+            RefreshStartupState();
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e) {
@@ -208,6 +239,8 @@ namespace OnTopReplica.TvMode {
             Text = Strings.SettingsTitle;
             _languageLabel.Text = Strings.SettingsLanguageTitle;
             _themeLabel.Text = Strings.SettingsThemeTitle;
+            _autoStart.Text = Strings.SettingsAutoStart;
+            ApplyStartupStatus();
             _castingLabel.Text = Strings.SettingsCastingTitle;
             _returnWindowOnStop.Text = Strings.SettingsReturnWindowOnStop;
             _hotkeysLabel.Text = Strings.SettingsHotKeyTitle;
@@ -246,6 +279,55 @@ namespace OnTopReplica.TvMode {
                 case 2: ThemeManager.SetPreference("Dark"); break;
                 default: ThemeManager.SetPreference("System"); break;
             }
+        }
+
+        private void AutoStart_Changed(object sender, EventArgs e) {
+            if (_loading)
+                return;
+
+            try {
+                ApplyStartupState(_startup.SetEnabled(_autoStart.Checked));
+            }
+            catch (Exception ex) when (IsStartupError(ex)) {
+                ApplyStartupState(_startupState, ex);
+            }
+        }
+
+        private void RefreshStartupState() {
+            try {
+                ApplyStartupState(_startup.Read());
+            }
+            catch (Exception ex) when (IsStartupError(ex)) {
+                ApplyStartupState(null, ex);
+            }
+        }
+
+        private void ApplyStartupState(StartupRegistration.State? state, Exception error = null) {
+            if (error != null)
+                Log.WriteException("Windows startup setting failed", error);
+            _startupState = state;
+            _startupError = error?.Message;
+            _loading = true;
+            try {
+                _autoStart.Checked = state == StartupRegistration.State.On;
+                _autoStart.Enabled = state.HasValue;
+            }
+            finally {
+                _loading = false;
+            }
+            ApplyStartupStatus();
+        }
+
+        private void ApplyStartupStatus() {
+            _startupStatus.Text = _startupError != null
+                ? string.Format(Strings.SettingsAutoStartError, _startupError)
+                : _startupState == StartupRegistration.State.Blocked ? Strings.SettingsAutoStartBlocked : string.Empty;
+            _startupStatus.Visible = _startupStatus.Text.Length > 0;
+        }
+
+        private static bool IsStartupError(Exception ex) {
+            return ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException ||
+                ex is SecurityException || ex is InvalidOperationException;
         }
 
         private void Localization_LanguageChanged(object sender, EventArgs e) {

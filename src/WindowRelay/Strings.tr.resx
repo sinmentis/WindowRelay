@@ -495,4 +495,13 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Hazır. TV&apos;nin ses çıkışını seçin ve bu tarayıcıyı yansıtmaya başlayın.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Windows'ta oturum açtığımda WindowRelay'i başlat</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Windows başlangıç ayarlarına erişilemiyor: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows, WindowRelay'in başlangıçta açılmasını devre dışı bıraktı. Windows Ayarları'ndaki Başlangıç uygulamalarından etkinleştirin.</value>
+  </data>
 </root>

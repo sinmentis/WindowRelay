@@ -495,4 +495,13 @@
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>設定が完了しました。テレビの音声出力を選び、このブラウザーの表示を開始してください。</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Windows にサインインするときに WindowRelay を起動する</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Windows のスタートアップ設定にアクセスできません: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows で WindowRelay の自動起動が無効になっています。Windows のスタートアップ アプリ設定で有効にしてください。</value>
+  </data>
 </root>

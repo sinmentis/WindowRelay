@@ -495,4 +495,13 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Hotovo. Vyberte zvukový výstup televize a spusťte přenos tohoto prohlížeče.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Spustit WindowRelay po přihlášení do Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Nelze získat přístup k nastavení spouštění Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows zakázal automatické spouštění WindowRelay. Povolte jej v nastavení aplikací po spuštění systému Windows.</value>
+  </data>
 </root>

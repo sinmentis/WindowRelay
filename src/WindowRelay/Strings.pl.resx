@@ -495,4 +495,13 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Gotowe. Wybierz wyjście dźwięku telewizora i rozpocznij przesyłanie z tej przeglądarki.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Uruchamiaj WindowRelay po zalogowaniu do systemu Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Nie można uzyskać dostępu do ustawień uruchamiania systemu Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>System Windows wyłączył uruchamianie WindowRelay. Włącz je w ustawieniach aplikacji startowych systemu Windows.</value>
+  </data>
 </root>

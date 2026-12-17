@@ -496,4 +496,13 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Tutto pronto. Scegli l&apos;uscita audio della TV e avvia la trasmissione di questo browser.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Avvia WindowRelay all'accesso a Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Impossibile accedere alle impostazioni di avvio di Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows ha disattivato l'avvio automatico di WindowRelay. Attivalo nelle impostazioni delle app di avvio di Windows.</value>
+  </data>
 </root>

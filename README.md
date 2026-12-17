@@ -34,6 +34,11 @@ After that, the app checks for new versions itself and updates with one click
 For picture-in-picture, choose **Small window** instead. Hover it for the toolbar; you can crop it,
 change opacity, or Ctrl+click several windows to rotate between them.
 
+To launch WindowRelay at sign-in, turn on **Start WindowRelay when I sign in to Windows** in Settings.
+It is off by default and applies to your Windows account. If you previously added a shortcut to
+the Windows Startup folder, remove it before using this setting so only one entry controls startup.
+If Windows has disabled the entry, enable WindowRelay under **Windows Settings → Apps → Startup**.
+
 ### Sound from just one browser tab (Chrome / Edge)
 Windows can switch sound per app, not per tab. For Chrome and Edge, WindowRelay uses its browser
 extension instead, so only the tab shown when the cast starts plays on the TV. The rest of the
@@ -71,7 +76,7 @@ Fullscreen video on a captured tab makes the whole browser window fullscreen, so
 dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 ```
 
-Run the stop-casting tests with `dotnet run --project tests\WindowRelay.Tests\WindowRelay.Tests.csproj -c Release`.
+Run the app tests with `dotnet run --project tests\WindowRelay.Tests\WindowRelay.Tests.csproj -c Release`.
 Add `-- --native` on Windows to include window placement tests.
 
 ## 中文
@@ -79,6 +84,8 @@ Add `-- --native` on Windows to include window placement tests.
 在自己屏幕的预览画面里用鼠标操作电视，电视上看不到鼠标。也可以把任意窗口变成置顶小窗。
 停止投屏后，默认将源窗口移回 WindowRelay 控制窗口当前所在的屏幕并置于前台；在设置中关闭
 “停止投屏后，将窗口移到此屏幕并置于前台”，则恢复到投屏前的位置。
+在设置中开启“登录 Windows 时启动 WindowRelay”即可自启，默认关闭，仅对当前 Windows 账户生效。
+如果之前手动在 Windows 启动文件夹添加过快捷方式，请先移除它，避免两处分别控制自启。
 Windows 按程序切换声音。投屏 Chrome 或 Edge 时，WindowRelay 改用浏览器扩展，只把开始投屏时
 显示的标签页声音送到电视，浏览器其他声音留在电脑上：
 

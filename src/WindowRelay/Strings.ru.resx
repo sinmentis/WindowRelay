@@ -495,4 +495,13 @@
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Готово. Выберите аудиовыход телевизора и запустите показ из этого браузера.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Запускать WindowRelay при входе в Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Не удалось открыть настройки автозапуска Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows отключила автозапуск WindowRelay. Включите его в настройках автозагрузки Windows.</value>
+  </data>
 </root>

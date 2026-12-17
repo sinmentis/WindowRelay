@@ -495,4 +495,13 @@ Programmet kræver Windows Vista Home Premium eller nyere.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Klar. Vælg tv&apos;ets lydudgang, og start visningen af denne browser.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Start WindowRelay, når jeg logger på Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Kan ikke åbne Windows' startindstillinger: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows har deaktiveret WindowRelay ved opstart. Aktivér det under Startapps i Windows-indstillinger.</value>
+  </data>
 </root>

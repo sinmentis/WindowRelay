@@ -499,4 +499,13 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Tudo pronto. Escolha a saída de som da TV e inicie a transmissão deste navegador.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Iniciar o WindowRelay ao entrar no Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Não foi possível acessar as configurações de inicialização do Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>O Windows desativou a inicialização do WindowRelay. Ative-o nas configurações de aplicativos de inicialização do Windows.</value>
+  </data>
 </root>

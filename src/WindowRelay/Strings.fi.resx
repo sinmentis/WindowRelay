@@ -390,4 +390,13 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="TabAudioWizardReady" xml:space="preserve">
     <value>Valmista. Valitse television äänilähtö ja aloita tämän selaimen lähetys.</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Käynnistä WindowRelay, kun kirjaudun Windowsiin</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Windowsin käynnistysasetuksia ei voi käyttää: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows on poistanut WindowRelayn automaattisen käynnistyksen käytöstä. Ota se käyttöön Windowsin käynnistyssovellusten asetuksissa.</value>
+  </data>
 </root>

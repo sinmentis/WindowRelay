@@ -1087,6 +1087,33 @@ namespace OnTopReplica {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Start WindowRelay when I sign in to Windows.
+        /// </summary>
+        internal static string SettingsAutoStart {
+            get {
+                return ResourceManager.GetString("SettingsAutoStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't access Windows startup settings: {0}.
+        /// </summary>
+        internal static string SettingsAutoStartError {
+            get {
+                return ResourceManager.GetString("SettingsAutoStartError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Windows has disabled WindowRelay in Startup apps.
+        /// </summary>
+        internal static string SettingsAutoStartBlocked {
+            get {
+                return ResourceManager.GetString("SettingsAutoStartBlocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Casting.
         /// </summary>
         internal static string SettingsCastingTitle {
