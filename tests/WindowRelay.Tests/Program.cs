@@ -24,6 +24,8 @@ static class Program {
             SettingsDefaults();
             WindowGeometry();
             StartupRegistrationRoundTrip();
+            UpdatePastAnInUseBackup();
+            FailedUpdatePreservesPendingBackups();
             if (args.Contains("--native"))
                 NativePlacement();
             Console.WriteLine("WindowRelay tests passed.");
@@ -90,6 +92,70 @@ static class Program {
         }
         finally {
             Registry.CurrentUser.DeleteSubKeyTree(testKey, throwOnMissingSubKey: false);
+        }
+    }
+
+    static void UpdatePastAnInUseBackup() {
+        var root = Directory.CreateTempSubdirectory("WindowRelay.Tests.Update.");
+        try {
+            string target = root.CreateSubdirectory("installed").FullName;
+            string staging = root.CreateSubdirectory("staging").FullName;
+            string exe = Path.Combine(target, "WindowRelay.exe");
+            string previousBackup = exe + ".old";
+            File.WriteAllText(exe, "installed version");
+            File.WriteAllText(previousBackup, "older version");
+            string list = Path.Combine(target, "WindowRelay.update-cleanup");
+            File.WriteAllLines(list, new[] { previousBackup });
+            File.WriteAllText(Path.Combine(staging, "WindowRelay.exe"), "new version");
+
+            using (File.Open(previousBackup, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                Updater.SwapFiles(staging, target);
+                Equal("new version", File.ReadAllText(exe), "an earlier backup in use does not prevent the update");
+                Updater.CleanupBackups(target);
+                Equal(true, File.Exists(previousBackup), "the previous process keeps its backup");
+                Equal(1, Directory.GetFiles(target, "*.old").Length, "the newer backup is cleaned up separately");
+                Equal(true, File.Exists(list), "cleanup is still pending for the locked backup");
+            }
+
+            Updater.CleanupBackups(target);
+            Equal(false, File.Exists(previousBackup), "a later launch removes the old backup after it is released");
+            Equal(false, File.Exists(list), "cleanup finishes once all backups are gone");
+        }
+        finally {
+            root.Delete(recursive: true);
+        }
+    }
+
+    static void FailedUpdatePreservesPendingBackups() {
+        var root = Directory.CreateTempSubdirectory("WindowRelay.Tests.Rollback.");
+        try {
+            string target = root.CreateSubdirectory("installed").FullName;
+            string staging = root.CreateSubdirectory("staging").FullName;
+            string exe = Path.Combine(target, "WindowRelay.exe");
+            string previousBackup = exe + ".old";
+            string list = Path.Combine(target, "WindowRelay.update-cleanup");
+            File.WriteAllText(exe, "installed version");
+            File.WriteAllText(previousBackup, "older version");
+            File.WriteAllLines(list, new[] { previousBackup });
+            File.WriteAllText(Path.Combine(staging, "WindowRelay.exe"), "new version");
+            File.WriteAllText(Path.Combine(staging, "new-file.txt"), "added file");
+
+            using (File.Open(list, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                try {
+                    Updater.SwapFiles(staging, target);
+                    throw new InvalidOperationException("Replacing a locked cleanup list should fail.");
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) {
+                    Equal("installed version", File.ReadAllText(exe), "failed updates restore the original file");
+                    Equal(false, File.Exists(Path.Combine(target, "new-file.txt")), "failed updates remove new files");
+                    Equal(previousBackup, File.ReadAllLines(list).Single(), "failed updates preserve the previous cleanup list");
+                    Equal("older version", File.ReadAllText(previousBackup), "failed updates preserve the previous backup");
+                    Equal(3, Directory.GetFiles(target).Length, "rollback leaves no new backups or temporary files");
+                }
+            }
+        }
+        finally {
+            root.Delete(recursive: true);
         }
     }
 

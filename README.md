@@ -22,6 +22,9 @@ portable zip (just unzip and run). Needs Windows 10/11 and the
 After that, the app checks for new versions itself and updates with one click
 (tray menu → Check for updates).
 
+If an older version reports that it cannot access `WindowRelay.exe.old` while updating,
+fully quit Chrome or Edge (including background processes) and retry the update.
+
 ## How to use
 1. Connect the TV and choose *Extend* (Win + P).
 2. Open WindowRelay from the tray, pick a window, choose **Another screen**, pick the TV and its sound

@@ -24,9 +24,8 @@ namespace OnTopReplica.TvMode {
 
     /// <summary>
     /// Checks GitHub Releases for a newer version and installs it in place. A running exe can be
-    /// renamed but not overwritten, so each file is swapped with a ".old" copy, the new version is
-    /// started with <see cref="UpdatedArgument"/> and the old process exits; the new one waits for
-    /// it, then deletes the leftovers. Works for both the installed and the portable copy.
+    /// renamed but not overwritten, so each update gets its own backups. The new version waits for
+    /// the exiting process and retries cleanup on later launches if a backup is still in use.
     /// </summary>
     static class Updater {
 
@@ -196,8 +195,15 @@ namespace OnTopReplica.TvMode {
         }
 
         /// <summary>Moves each existing file aside and copies the new one in; rolls back on failure.</summary>
-        static void SwapFiles(string staging, string target) {
-            var moved = new List<string>();
+        internal static void SwapFiles(string staging, string target) {
+            string list = Path.Combine(target, CleanupListName);
+            string backupSuffix = "." + Guid.NewGuid().ToString("N") + OldSuffix;
+            string nextList = list + backupSuffix + ".tmp";
+            var pending = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (File.Exists(list))
+                pending.UnionWith(File.ReadAllLines(list));
+
+            var moved = new List<(string Destination, string Backup)>();
             var added = new List<string>();
             try {
                 foreach (var source in Directory.EnumerateFiles(staging, "*", SearchOption.AllDirectories)) {
@@ -206,33 +212,41 @@ namespace OnTopReplica.TvMode {
                     Directory.CreateDirectory(Path.GetDirectoryName(destination));
 
                     if (File.Exists(destination)) {
-                        string old = destination + OldSuffix;
-                        if (File.Exists(old))
-                            File.Delete(old);
-                        File.Move(destination, old);
-                        moved.Add(destination);
+                        // A browser helper can keep a previous backup mapped after the desktop app exits.
+                        string legacyBackup = destination + OldSuffix;
+                        if (File.Exists(legacyBackup))
+                            pending.Add(legacyBackup);
+                        string backup = destination + backupSuffix;
+                        File.Move(destination, backup);
+                        moved.Add((destination, backup));
+                        pending.Add(backup);
                     }
                     else {
                         added.Add(destination);
                     }
                     File.Copy(source, destination);
                 }
-                File.WriteAllLines(Path.Combine(target, CleanupListName), moved.ConvertAll(path => path + OldSuffix));
+                File.WriteAllLines(nextList, pending);
+                File.Move(nextList, list, overwrite: true);
             }
             catch (Exception) {
                 foreach (var path in added)
                     TryDelete(path);
-                foreach (var path in moved) {
+                foreach (var (destination, backup) in moved) {
                     try {
-                        if (File.Exists(path))
-                            File.Delete(path);
-                        File.Move(path + OldSuffix, path);
+                        if (File.Exists(destination))
+                            File.Delete(destination);
+                        File.Move(backup, destination);
                     }
                     catch (Exception ex) {
-                        Log.WriteException("Unable to roll back " + path, ex);
+                        Log.WriteException("Unable to roll back " + destination, ex);
                     }
                 }
                 throw;
+            }
+            finally {
+                if (File.Exists(nextList))
+                    TryDelete(nextList);
             }
         }
 
@@ -271,16 +285,7 @@ namespace OnTopReplica.TvMode {
             }
 
             try {
-                string list = Path.Combine(InstallDirectory, CleanupListName);
-                if (File.Exists(list)) {
-                    bool clean = true;
-                    foreach (var old in File.ReadAllLines(list)) {
-                        if (old.EndsWith(OldSuffix, StringComparison.OrdinalIgnoreCase) && File.Exists(old))
-                            clean &= TryDelete(old);
-                    }
-                    if (clean)
-                        TryDelete(list);
-                }
+                CleanupBackups(InstallDirectory);
                 string work = Path.Combine(Path.GetTempPath(), "WindowRelay-update");
                 if (Directory.Exists(work))
                     Directory.Delete(work, true);
@@ -290,12 +295,27 @@ namespace OnTopReplica.TvMode {
             }
         }
 
+        internal static void CleanupBackups(string target) {
+            string list = Path.Combine(target, CleanupListName);
+            if (!File.Exists(list))
+                return;
+
+            bool clean = true;
+            foreach (var old in File.ReadAllLines(list)) {
+                if (old.EndsWith(OldSuffix, StringComparison.OrdinalIgnoreCase) && File.Exists(old))
+                    clean &= TryDelete(old);
+            }
+            if (clean)
+                TryDelete(list);
+        }
+
         static bool TryDelete(string path) {
             try {
                 File.Delete(path);
                 return true;
             }
-            catch (Exception) {
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) {
+                Log.Write("Unable to delete update file {0}: {1}", path, ex.Message);
                 return false;
             }
         }
