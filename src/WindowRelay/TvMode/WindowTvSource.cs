@@ -15,6 +15,7 @@ namespace OnTopReplica.TvMode {
         readonly WindowHandle _window;
 
         bool _placed;
+        bool _repositionFailed;
         IntPtr _originalStyle;
         IntPtr _originalExStyle;
         TvModeMethods.WindowPlacement _originalPlacement;
@@ -55,12 +56,40 @@ namespace OnTopReplica.TvMode {
             WindowMethods.SetWindowLong(hwnd, WindowMethods.WindowLong.ExStyle, new IntPtr(exStyle));
             _placed = true;
 
-            var bounds = TvScreen.Bounds;
-            if (!TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, bounds.X, bounds.Y, bounds.Width, bounds.Height,
-                TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_NOOWNERZORDER | TvModeMethods.SWP_FRAMECHANGED)) {
+            if (!MoveToTv(TvScreen, TvModeMethods.SWP_FRAMECHANGED)) {
                 RestorePlacement();
                 throw new InvalidOperationException("Unable to move the window to the other screen (it may belong to an elevated application).");
             }
+        }
+
+        public void KeepOnTv() {
+            var hwnd = _window.Handle;
+            if (!_placed || VirtualMouseMethods.IsIconic(hwnd) || !WindowMethods.GetWindowRect(hwnd, out var rect))
+                return;
+
+            var current = Screen.FromRectangle(rect.ToRectangle());
+            if (IsTvScreen(current)) {
+                _repositionFailed = false;
+                return;
+            }
+
+            // Players can reposition the real window when entering or leaving native fullscreen.
+            foreach (var target in Screen.AllScreens) {
+                if (!IsTvScreen(target))
+                    continue;
+
+                bool moved = MoveToTv(target, 0);
+                if (!moved && !_repositionFailed)
+                    Log.Write("Unable to move the cast window back to {0} (Win32 error {1})", target.DeviceName, Marshal.GetLastPInvokeError());
+                _repositionFailed = !moved;
+                return;
+            }
+        }
+
+        private bool MoveToTv(Screen target, uint flags) {
+            var bounds = target.Bounds;
+            return TvModeMethods.SetWindowPos(_window.Handle, IntPtr.Zero, bounds.X, bounds.Y, bounds.Width, bounds.Height,
+                TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_NOOWNERZORDER | flags);
         }
 
         public override bool RestorePlacement(Screen returnScreen = null) {

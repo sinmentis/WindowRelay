@@ -29,6 +29,8 @@ static class Program {
             FailedUpdatePreservesPendingBackups();
             if (args.Contains("--native"))
                 NativePlacement();
+            if (args.Contains("--cast-fullscreen"))
+                CastFullscreen();
             Console.WriteLine("WindowRelay tests passed.");
             return 0;
         }
@@ -260,6 +262,49 @@ static class Program {
             Equal(target.DeviceName, Screen.FromRectangle(WindowRect(hwnd)).DeviceName, "window is on the control screen");
             Equal(WindowTvSource.FitToScreen(original, target.WorkingArea, false), WindowRect(hwnd),
                 "cross-screen return fits and centers the original window");
+        }
+    }
+
+    static void CastFullscreen() {
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        var pc = Screen.PrimaryScreen;
+        var tv = Screen.AllScreens.FirstOrDefault(screen => screen.DeviceName != pc.DeviceName)
+            ?? throw new InvalidOperationException("The cast fullscreen test needs two displays.");
+        var original = new Rectangle(pc.Bounds.Left + 70, pc.Bounds.Top + 70, 400, 300);
+        using var remote = new TestWindow { Bounds = original };
+        using var mirror = new TvMirror();
+        using var window = new TestWindow { Bounds = original };
+        remote.Controls.Add(mirror);
+        remote.Show();
+        window.Show();
+        using var session = new TvSession(new WindowHandle(window.Handle), tv, remote, mirror);
+        session.Start(null);
+        Equal(tv.Bounds, WindowRect(window.Handle), "the cast starts on the target");
+
+        // Model a player applying its own fullscreen placement to the original PC monitor.
+        window.Bounds = pc.Bounds;
+        Equal(pc.Bounds, WindowRect(window.Handle), "the player moved fullscreen to the PC monitor");
+        PumpCastTimer();
+        Equal(tv.Bounds, WindowRect(window.Handle), "fullscreen stays on the cast target");
+
+        window.Bounds = original;
+        PumpCastTimer();
+        Equal(tv.Bounds, WindowRect(window.Handle), "leaving fullscreen cannot return the cast to the PC monitor");
+
+        var onTarget = new Rectangle(tv.Bounds.Left + 70, tv.Bounds.Top + 70, 400, 300);
+        window.Bounds = onTarget;
+        PumpCastTimer();
+        Equal(onTarget, WindowRect(window.Handle), "the session leaves on-target playback alone");
+
+        session.Stop();
+        Equal(original, WindowRect(window.Handle), "stopping the cast restores the original window");
+    }
+
+    static void PumpCastTimer() {
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        while (timer.ElapsedMilliseconds < 800) {
+            Application.DoEvents();
+            System.Threading.Thread.Sleep(10);
         }
     }
 

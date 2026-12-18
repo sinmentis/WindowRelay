@@ -204,6 +204,7 @@ namespace OnTopReplica.TvMode {
                 return;
             }
 
+            _source.KeepOnTv();
             _mouse.Validate();
 
             //Other applications (and some system events) reset the clip rectangle

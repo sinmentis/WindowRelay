@@ -71,6 +71,7 @@ isn't ready, casting still shows the picture, but browser sound stays on your PC
 the extension icon on the tab to start its audio. Stopping the cast restores local audio.
 
 Fullscreen video on a captured tab makes the whole browser window fullscreen, so the TV shows just the video.
+If the player moves the cast window to the PC screen when entering or leaving fullscreen, WindowRelay moves it back to the selected display.
 
 ## Good to know
 - Outside Chrome and Edge, sound is switched per app, not per window.
