@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using OnTopReplica.Native;
@@ -98,6 +99,7 @@ namespace OnTopReplica.TvMode {
             _placed = false;
 
             var hwnd = _window.Handle;
+            LeaveBrowserFullscreen(hwnd);
             WindowMethods.SetWindowLong(hwnd, WindowMethods.WindowLong.Style, _originalStyle);
             WindowMethods.SetWindowLong(hwnd, WindowMethods.WindowLong.ExStyle, _originalExStyle);
             if (!TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
@@ -113,6 +115,47 @@ namespace OnTopReplica.TvMode {
                 return restored;
 
             return MoveToScreen(hwnd, returnScreen, restored);
+        }
+
+        /// <summary>
+        /// Takes Chrome or Edge out of its own fullscreen before the window is restored.
+        /// </summary>
+        /// <remarks>
+        /// Entering fullscreen while cast, the browser saves the cast placement and borderless style
+        /// as the state to return to. Restoring underneath it leaves the browser fullscreen with a
+        /// mismatched frame, and leaving fullscreen later would put it back on the TV without its frame.
+        /// </remarks>
+        private void LeaveBrowserFullscreen(IntPtr hwnd) {
+            if (!IsBrowserFullscreen(hwnd))
+                return;
+            var path = TvModeMethods.GetProcessImagePath(TvModeMethods.GetWindowProcessId(hwnd));
+            if (TabAudioBrowsers.FromPath(path) == null)
+                return;
+
+            const uint WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101;
+            const int VK_F11 = 0x7A, F11ScanCode = 0x57;
+            MessagingMethods.PostMessage(hwnd, WM_KEYDOWN, new IntPtr(VK_F11), new IntPtr(1 | F11ScanCode << 16));
+            MessagingMethods.PostMessage(hwnd, WM_KEYUP, new IntPtr(VK_F11), new IntPtr(unchecked((int)0xC0000001) | F11ScanCode << 16));
+
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            while (IsBrowserFullscreen(hwnd)) {
+                if (timer.ElapsedMilliseconds > 2000) {
+                    Log.Write("The browser did not leave fullscreen before the cast window was restored");
+                    return;
+                }
+                System.Threading.Thread.Sleep(20);
+            }
+        }
+
+        private static bool IsBrowserFullscreen(IntPtr hwnd) {
+            if (!string.Equals(WindowMethods.GetWindowClass(hwnd), "Chrome_WidgetWin_1", StringComparison.Ordinal) ||
+                !WindowMethods.GetWindowRect(hwnd, out var window) || !WindowMethods.GetClientRect(hwnd, out var client))
+                return false;
+
+            // Chromium keeps a resize border around the cast window unless it is in its own fullscreen.
+            var bounds = window.ToRectangle();
+            var clientSize = client.ToRectangle().Size;
+            return clientSize == bounds.Size && Screen.AllScreens.Any(s => s.Bounds == bounds);
         }
 
         private bool MoveToScreen(IntPtr hwnd, Screen target, bool restored) {
