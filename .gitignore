@@ -4,7 +4,6 @@
 **/obj/*
 **/publish/*
 **/UpgradeLog*.htm
-Installer/WindowRelay-Setup.exe
 *.user
 *.suo
 src/packages/*

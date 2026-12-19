@@ -1,0 +1,29 @@
+<!--
+  Per-user MSI package. Run "dotnet publish" first (see .github/workflows/release.yml), then:
+    dotnet build Installer\WindowRelay.Msi.wixproj -c Release
+  Output: Installer\bin\x64\Release\WindowRelay.msi
+-->
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputName>WindowRelay</OutputName>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\publish\</PublishDir>
+    <!-- Single source of truth: the app's AssemblyVersion (major.minor.build). -->
+    <ProductVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\src\WindowRelay\Properties\AssemblyInfo.cs')), 'AssemblyVersion\("(\d+\.\d+\.\d+)').Groups[1].Value)</ProductVersion>
+    <DefineConstants>ProductVersion=$(ProductVersion);PublishDir=$(PublishDir)</DefineConstants>
+    <!-- Per-user packages keep files under %LOCALAPPDATA%; each harvested file is its own key path by design.
+         ICE61: same-version upgrades are intentional (MajorUpgrade AllowSameVersionUpgrades). -->
+    <SuppressIces>ICE38;ICE61;ICE64;ICE91</SuppressIces>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+
+  <Target Name="CheckPublishOutput" BeforeTargets="Build">
+    <Error Condition="'$(ProductVersion)' == ''" Text="Could not read AssemblyVersion from src\WindowRelay\Properties\AssemblyInfo.cs." />
+    <Error Condition="!Exists('$(PublishDir)WindowRelay.exe')" Text="$(PublishDir)WindowRelay.exe not found. Run dotnet publish first." />
+  </Target>
+</Project>

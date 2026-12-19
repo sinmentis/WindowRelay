@@ -1,0 +1,130 @@
+<!--
+  Per-user MSI package (WiX Toolset v6), built by WindowRelay.Msi.wixproj. Installs the "dotnet publish" output
+  to %LOCALAPPDATA%\WindowRelay without elevation.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="WindowRelay"
+           Manufacturer="WindowRelay contributors"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="b0f9f533-acf1-4fbe-8485-fe4dfed69981"
+           Scope="perUser"
+           Compressed="yes">
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of WindowRelay is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="..\src\WindowRelay\new-flat-icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/sinmentis/WindowRelay" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/sinmentis/WindowRelay" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Same roll-forward policy as the framework-dependent app. Pass SKIPDOTNETCHECK=1 to deploy the runtime separately. -->
+    <netfx:DotNetCompatibilityCheck Property="DOTNETDESKTOP10" RuntimeType="desktop" Platform="x64" Version="10.0.0" RollForward="minor" />
+    <Launch Condition="Installed OR DOTNETDESKTOP10=&quot;0&quot; OR SKIPDOTNETCHECK=&quot;1&quot;"
+            Message="WindowRelay requires the .NET 10 Desktop Runtime (x64). Install it from https://dotnet.microsoft.com/download/dotnet/10.0, then run this installer again." />
+
+    <Property Id="APPLICATIONFOLDER">
+      <RegistrySearch Root="HKCU" Key="Software\WindowRelay\Msi" Name="InstallDir" Type="raw" />
+    </Property>
+    <Property Id="AUTOSTARTCMD">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="WindowRelay" Type="raw" />
+    </Property>
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="WindowRelay" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="WindowRelay" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="WindowRelay">
+      <Files Directory="INSTALLFOLDER" Include="$(var.PublishDir)**" />
+
+      <Component Id="Registration" Directory="INSTALLFOLDER">
+        <RegistryValue Root="HKCU" Key="Software\WindowRelay\Msi" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <!-- Also removes files the in-app updater leaves behind (backups, cleanup list). -->
+        <util:RemoveFolderEx On="uninstall" Property="APPLICATIONFOLDER" />
+        <!-- Take over an install made by the former NSIS installer (same folder), keeping the user's settings. -->
+        <RemoveFile Id="RemoveNsisUninstaller" Name="WindowRelay-Uninstall.exe" On="install" />
+        <RemoveFile Id="RemoveNsisPostInstaller" Name="PostInstaller.exe" On="install" />
+        <RemoveFile Id="RemoveNsisPostInstallerConfig" Name="PostInstaller.exe.config" On="install" />
+        <RemoveRegistryKey Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowRelay" Action="removeOnInstall" />
+      </Component>
+
+      <Component Id="StartMenuShortcut" Directory="AppMenuFolder">
+        <Shortcut Id="AppShortcut" Name="WindowRelay" Target="[INSTALLFOLDER]WindowRelay.exe" WorkingDirectory="INSTALLFOLDER">
+          <ShortcutProperty Key="System.AppUserModel.ID" Value="WindowRelay.MainForm" />
+        </Shortcut>
+        <RemoveFile Id="RemoveNsisUninstallShortcut" Name="Uninstall WindowRelay.lnk" On="install" />
+        <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\WindowRelay\Msi" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+
+    <!-- On a real uninstall (not a major upgrade), undo what the app registers at runtime. -->
+    <SetProperty Id="EXPECTEDAUTOSTART" Value="&quot;[INSTALLFOLDER]WindowRelay.exe&quot;" After="CostFinalize" Sequence="execute" />
+    <SetProperty Id="RemoveAutostart" Before="RemoveAutostart" Sequence="execute"
+                 Value="&quot;[System64Folder]reg.exe&quot; delete &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; /v WindowRelay /f" />
+    <SetProperty Id="RemoveChromeHost" Before="RemoveChromeHost" Sequence="execute"
+                 Value="&quot;[System64Folder]reg.exe&quot; delete &quot;HKCU\Software\Google\Chrome\NativeMessagingHosts\com.sinmentis.windowrelay&quot; /f" />
+    <SetProperty Id="RemoveEdgeHost" Before="RemoveEdgeHost" Sequence="execute"
+                 Value="&quot;[System64Folder]reg.exe&quot; delete &quot;HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.sinmentis.windowrelay&quot; /f" />
+    <SetProperty Id="RemoveHostManifest" Before="RemoveHostManifest" Sequence="execute"
+                 Value="&quot;[System64Folder]cmd.exe&quot; /d /c del /f /q &quot;[LocalAppDataFolder]OnTopReplicaPlusPlus\com.sinmentis.windowrelay.json&quot;" />
+
+    <CustomAction Id="RemoveAutostart" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="RemoveChromeHost" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="RemoveEdgeHost" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="RemoveHostManifest" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="yes" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="RemoveAutostart" Before="RemoveFiles"
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND AUTOSTARTCMD~=EXPECTEDAUTOSTART" />
+      <Custom Action="RemoveChromeHost" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveEdgeHost" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveHostManifest" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <!-- Wizard: Welcome, Install, Finish (with "Launch WindowRelay"). Silent installs never launch the app. -->
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch WindowRelay" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <SetProperty Id="WixShellExecTarget" Value="[INSTALLFOLDER]WindowRelay.exe" After="CostFinalize" Sequence="ui" />
+    <CustomAction Id="LaunchApp" BinaryRef="Wix4UtilCA_X64" DllEntry="WixShellExec" Impersonate="yes" Return="ignore" />
+
+    <UI Id="WindowRelayUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="9" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="WelcomeDlg" />
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="1" Condition="NOT Installed OR PATCH" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2" Condition="Installed AND NOT PATCH" />
+
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApp" Order="1"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Package>
+</Wix>

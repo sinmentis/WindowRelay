@@ -16,8 +16,10 @@ screen, and your mouse pointer never shows up on the TV.
 It can also keep a small always-on-top copy of any window on your screen (picture-in-picture).
 
 ## Download
-Get it from [Releases](https://github.com/sinmentis/WindowRelay/releases): the installer, or the
-portable zip (just unzip and run). Needs Windows 10/11 and the
+Get it from [Releases](https://github.com/sinmentis/WindowRelay/releases): the installer
+(`WindowRelay.msi`, per-user, no admin rights; silent install: `msiexec /i WindowRelay.msi /qn`), or the
+portable zip (just unzip and run). Each release lists SHA-256 checksums in `SHA256SUMS.txt`.
+Needs Windows 10/11 and the
 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 After that, the app checks for new versions itself and updates with one click
 (tray menu → Check for updates).

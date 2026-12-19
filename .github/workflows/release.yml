@@ -1,7 +1,7 @@
 name: Build and Release
 
-# Builds the app + installer and publishes a GitHub Release whenever a version
-# tag (e.g. v2) is pushed.
+# Builds the app and its MSI package, and publishes a GitHub Release whenever a version tag
+# (e.g. v2.4.17) is pushed.
 on:
   push:
     tags:
@@ -23,40 +23,34 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
+      - name: Check tag matches app version
+        shell: pwsh
+        run: |
+          $version = [regex]::Match((Get-Content src\WindowRelay\Properties\AssemblyInfo.cs -Raw), 'AssemblyVersion\("(\d+\.\d+\.\d+)').Groups[1].Value
+          if ("v$version" -ne "${{ github.ref_name }}") { throw "Tag ${{ github.ref_name }} does not match AssemblyVersion $version." }
 
       - name: Publish app (Release, framework-dependent single-file ReadyToRun exe, win-x64)
         run: dotnet publish src\WindowRelay\WindowRelay.csproj -c Release -r win-x64 -p:DebugType=None -o publish
 
-      - name: Build PostInstaller (Release)
-        run: msbuild src\PostInstaller\PostInstaller.csproj /p:Configuration=Release /m
+      - name: Build installer (MSI)
+        run: dotnet build Installer\WindowRelay.Msi.wixproj -c Release
 
-      # Use the runner's NSIS if present; otherwise fetch the portable zip
-      # (Chocolatey's feed is sometimes unavailable).
-      - name: Build installer (NSIS)
+      - name: Smoke test MSI (install, upgrade, uninstall, NSIS takeover)
         shell: pwsh
-        run: |
-          $makensis = (Get-Command makensis.exe -ErrorAction SilentlyContinue).Source
-          if (-not $makensis -and (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) { $makensis = "C:\Program Files (x86)\NSIS\makensis.exe" }
-          if (-not $makensis) {
-            Invoke-WebRequest "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.10/nsis-3.10.zip" -OutFile nsis.zip -UserAgent "Wget"
-            Expand-Archive nsis.zip -DestinationPath "$env:RUNNER_TEMP\nsis"
-            $makensis = "$env:RUNNER_TEMP\nsis\nsis-3.10\makensis.exe"
-          }
-          & $makensis Installer\script.nsi
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        run: Installer\Test-Msi.ps1 -Msi Installer\bin\x64\Release\WindowRelay.msi
 
       - name: Stage release assets
         shell: pwsh
         run: |
           $ver = "${{ github.ref_name }}"
           New-Item -ItemType Directory -Force "dist" | Out-Null
+          # Stable name so releases/latest/download/WindowRelay.msi always points at the newest installer
+          Copy-Item "Installer\bin\x64\Release\WindowRelay.msi" "dist\WindowRelay.msi"
           Compress-Archive -Path "publish\*" -DestinationPath "dist\WindowRelay_${ver}_portable.zip" -Force
-          Compress-Archive -Path "Installer\WindowRelay-Setup.exe" -DestinationPath "dist\WindowRelay_${ver}_Setup.zip" -Force
-          # Stable name so releases/latest/download/WindowRelay-Setup.exe always points at the newest installer
-          Copy-Item "Installer\WindowRelay-Setup.exe" "dist\WindowRelay-Setup.exe"
           Installer\pack-extension.ps1 -Output "dist\WindowRelay_${ver}_browser_extension.zip"
+          Get-ChildItem dist -File | Sort-Object Name | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
+          } | Set-Content dist\SHA256SUMS.txt -Encoding ascii
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -66,14 +60,16 @@ jobs:
             WindowRelay (formerly OnTopReplicaPlusPlus) lets you control a window on another screen
             with separate per-app audio, or keep a live picture-in-picture window on your desktop.
 
-            - **WindowRelay-Setup.exe**: installer with Start menu shortcuts.
-            - **Setup.zip**: the same installer, zipped.
+            - **WindowRelay.msi**: installer (per-user, no admin rights) with a Start menu shortcut.
+              Silent install: `msiexec /i WindowRelay.msi /qn`. It also upgrades installs made by the former
+              WindowRelay-Setup.exe, keeping your settings.
             - **portable.zip**: extract and run without installation.
+            - **SHA256SUMS.txt**: checksums of all files above.
 
             Requires Windows 10/11 and the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
           generate_release_notes: true
           files: |
-            dist/WindowRelay-Setup.exe
+            dist/WindowRelay.msi
             dist/WindowRelay_${{ github.ref_name }}_portable.zip
-            dist/WindowRelay_${{ github.ref_name }}_Setup.zip
             dist/WindowRelay_${{ github.ref_name }}_browser_extension.zip
+            dist/SHA256SUMS.txt
