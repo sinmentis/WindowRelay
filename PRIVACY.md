@@ -6,8 +6,8 @@ _Last updated: 19 December 2026_
 
 The extension does not collect, store, sell or transmit any personal data.
 
-- **Tab audio** is captured only for the tab you choose: you start it by clicking the extension icon,
-  pressing its shortcut, or using WindowRelay's button. The audio is played on the selected audio output
+- **Tab audio** is captured only for the tab you choose: you start it from the extension's toolbar panel,
+  with its shortcut, or by casting the browser in WindowRelay. The audio is played on the selected audio output
   on the same computer and is never recorded, saved or sent over the network.
 - **Microphone permission** is used only so that the browser reveals the names of your audio outputs,
   which the extension needs to find the TV's output. The extension never records: the microphone

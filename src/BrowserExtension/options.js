@@ -15,11 +15,6 @@ let refreshing = false;
 // getState answers within a few seconds even without the host; longer means the background is not running
 const BACKGROUND_REPLY_MS = 6000;
 
-async function shortcut() {
-  const commands = await chrome.commands.getAll();
-  return commands.find(c => c.name === '_execute_action')?.shortcut || t('optionsNoShortcut');
-}
-
 function show(el, text, ok) {
   el.textContent = text;
   el.className = ok === undefined ? '' : ok ? 'ok' : 'bad';
@@ -137,6 +132,5 @@ if (DONATE_URL) {
   $('donate').href = DONATE_URL;
   $('donate').hidden = false;
 }
-$('how2').textContent = t('optionsHow2', await shortcut());
 await refresh();
 setInterval(refresh, 2000);

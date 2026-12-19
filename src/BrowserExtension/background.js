@@ -13,6 +13,9 @@ const OFFSCREEN_REPLY_MS = 2000;
 // Timers die with the service worker; an alarm wakes it up again to reconnect
 const WATCHDOG_ALARM = 'reconnect';
 const WATCHDOG_MINUTES = 1;
+// WindowRelay presses the action shortcut right after a cast starts: a popup opened within this
+// time starts the tab's audio by itself and closes, so the shortcut still starts audio in one press.
+const AUTO_START_MS = 10000;
 
 const state = {
   hostConnected: false,
@@ -21,6 +24,8 @@ const state = {
   capturingTabId: null,
   capturingTitle: null,
   lastError: null,
+  lastErrorTabId: null,
+  lastErrorCode: null,
 };
 
 let port = null;
@@ -29,6 +34,7 @@ let settlePort = () => { };
 let reconnectTimer = null;
 let creatingOffscreen = null;
 let stateWaiters = [];
+let autoStartUntil = 0;
 const restored = restoreCapture().catch(e => console.warn('Unable to restore the capture state:', e.message));
 
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
@@ -106,6 +112,11 @@ async function onHostMessage(message) {
     case 'session': {
       const previous = state.session;
       state.session = { active: !!message.active, deviceName: message.deviceName || null };
+      // Only the cast browser is told the TV output, so only it arms the auto-start
+      if (!state.session.active || !state.session.deviceName)
+        autoStartUntil = 0;
+      else if (!previous.active || !previous.deviceName)
+        autoStartUntil = Date.now() + AUTO_START_MS;
       if (state.capturingTabId !== null) {
         if (!state.session.active || !state.session.deviceName)
           await stopCapture('session');
@@ -194,7 +205,11 @@ function toOffscreen(message) {
 
 // --- Capture ---------------------------------------------------------------------------------
 
-async function toggleCapture(tab) {
+/**
+ * Starts or stops sending a tab's audio.
+ * @param {boolean} fromPopup Errors are shown in the popup instead of opening the options page.
+ */
+async function toggleCapture(tab, fromPopup = false) {
   await restored;
   if (state.capturingTabId === tab.id) {
     await stopCapture('user');
@@ -207,19 +222,20 @@ async function toggleCapture(tab) {
     streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
   }
   catch (e) {
-    return fail(tab, t('errCapture', e.message));
+    return fail(tab, t('errCapture', e.message), false, 'capture');
   }
 
+  const setup = !fromPopup;
   connect();
   await waitForSession();
   if (!state.hostConnected)
-    return fail(tab, t('errNoHost'), true);
+    return fail(tab, t('errNoHost'), setup, 'host');
   if (!state.appConnected)
-    return fail(tab, t('errNoApp'), true);
+    return fail(tab, t('errNoApp'), setup, 'app');
   if (!state.session.active)
-    return fail(tab, t('errNoSession'));
+    return fail(tab, t('errNoSession'), false, 'session');
   if (!state.session.deviceName)
-    return fail(tab, t('errNoDevice'));
+    return fail(tab, t('errNoDevice'), false, 'device');
 
   if (state.capturingTabId !== null)
     await stopCapture('switch');
@@ -229,15 +245,15 @@ async function toggleCapture(tab) {
   if (!result?.ok) {
     await closeOffscreenIfIdle();
     if (result?.code === 'permission')
-      return fail(tab, t('errPermission'), true);
+      return fail(tab, t('errPermission'), setup, 'permission');
     if (result?.code === 'device')
-      return fail(tab, t('errDevice', state.session.deviceName), true);
-    return fail(tab, t('errCapture', result?.error || 'unknown'));
+      return fail(tab, t('errDevice', state.session.deviceName), setup, 'device');
+    return fail(tab, t('errCapture', result?.error || 'unknown'), false, 'capture');
   }
 
   state.capturingTabId = tab.id;
   state.capturingTitle = tab.title || null;
-  state.lastError = null;
+  clearError();
   await chrome.storage.session.set({ capturingTabId: tab.id, capturingTitle: state.capturingTitle });
   await showActive(tab.id, true);
   reportCapture();
@@ -310,7 +326,7 @@ async function leaveWindowFullscreen() {
 async function switchSink(deviceName) {
   const result = await toOffscreen({ type: 'setSink', deviceName });
   if (!result?.ok) {
-    state.lastError = t('errDevice', deviceName);
+    setError(t('errDevice', deviceName), state.capturingTabId, 'device');
     await stopCapture('device');
   }
 }
@@ -348,15 +364,25 @@ async function showActive(tabId, active) {
   try {
     await chrome.action.setBadgeBackgroundColor({ tabId, color: '#2ea44f' });
     await chrome.action.setBadgeText({ tabId, text: active ? 'TV' : '' });
-    await chrome.action.setTitle({ tabId, title: active ? t('actionActive') : t('actionIdle') });
+    await chrome.action.setTitle({ tabId, title: active ? t('actionActive') : t('extName') });
   }
   catch {
     // The tab is gone
   }
 }
 
-async function fail(tab, message, openOptions) {
+function setError(message, tabId, code) {
   state.lastError = message;
+  state.lastErrorTabId = tabId ?? null;
+  state.lastErrorCode = code || null;
+}
+
+function clearError() {
+  setError(null, null, null);
+}
+
+async function fail(tab, message, openOptions, code) {
+  setError(message, tab.id, code);
   console.warn(message);
   try {
     await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#d1242f' });
@@ -375,9 +401,18 @@ async function fail(tab, message, openOptions) {
 
 // --- Events ----------------------------------------------------------------------------------
 
-chrome.action.onClicked.addListener(tab => {
-  toggleCapture(tab).catch(e => fail(tab, t('errCapture', e.message)));
-});
+/** Starts the tab's audio when the popup was opened right after a cast started (see AUTO_START_MS). */
+async function autoStart(tabId) {
+  await restored;
+  connect();
+  await waitForSession();
+  if (Date.now() >= autoStartUntil || state.capturingTabId === tabId)
+    return false;
+  autoStartUntil = 0;
+  const tab = await chrome.tabs.get(tabId);
+  await toggleCapture(tab).catch(e => fail(tab, t('errCapture', e.message), false, 'capture'));
+  return state.capturingTabId === tabId;
+}
 
 chrome.tabs.onRemoved.addListener(tabId => {
   if (tabId === state.capturingTabId)
@@ -392,7 +427,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     stopCapture('track ended');
   }
   else if (message.type === 'clearError') {
-    state.lastError = null;
+    clearError();
+  }
+  else if (message.type === 'opened') {
+    autoStart(message.tabId)
+      .catch(e => { console.warn('Unable to start the tab audio:', e.message); return false; })
+      .then(started => sendResponse({ started }));
+    return true;
+  }
+  else if (message.type === 'toggle') {
+    chrome.tabs.get(message.tabId)
+      .then(tab => toggleCapture(tab, true).catch(e => fail(tab, t('errCapture', e.message), false, 'capture')))
+      .catch(e => console.warn('Unable to toggle the capture:', e.message))
+      .finally(() => sendResponse({ ok: true }));
+    return true;
   }
   else if (message.type === 'getState') {
     connect();
