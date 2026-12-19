@@ -446,7 +446,7 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
     <value>Der Browser hat nicht begonnen, den Ton des Tabs zu senden. Klicke im Tab auf das Symbol der WindowRelay-Erweiterung oder prüfe die Tastenkombination in der Einrichtung.</value>
   </data>
   <data name="TabAudioDisconnected" xml:space="preserve">
-    <value>Die Browser-Erweiterung reagiert nicht, daher bleibt der Browser-Ton auf diesem PC. Lade WindowRelay Tab-Ton auf der Erweiterungsseite des Browsers neu.</value>
+    <value>Die Browser-Erweiterung reagiert nicht, daher bleibt der Browser-Ton auf diesem PC. Lade WindowRelay auf der Erweiterungsseite des Browsers neu.</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Ton von Browser-Tabs</value>

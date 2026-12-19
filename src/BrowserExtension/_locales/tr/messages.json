@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay sekme sesi" },
+  "extName": { "message": "WindowRelay — Tek pencere TV'de. Bilgisayarı kullanmaya devam edin." },
   "extDescription": { "message": "Windows için ücretsiz WindowRelay uygulaması gerekir. WindowRelay'ın yansıttığı TV'ye yalnızca seçtiğiniz sekmenin sesini gönderir." },
   "commandDescription": { "message": "Sekme sesi panelini aç" },
   "actionActive": { "message": "Bu sekmenin sesi TV'de çalıyor." },

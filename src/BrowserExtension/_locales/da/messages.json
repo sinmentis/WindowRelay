@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay fanelyd" },
+  "extName": { "message": "WindowRelay — Ét vindue på dit tv. Brug din pc som normalt." },
   "extDescription": { "message": "Kræver den gratis WindowRelay-app til Windows. Sender kun lyden fra én fane til det tv, WindowRelay viser et vindue på." },
   "commandDescription": { "message": "Åbn panelet for fanelyd" },
   "actionActive": { "message": "Lyden fra denne fane spiller på tv'et." },

@@ -2,7 +2,7 @@
 
 _Last updated: 19 December 2026_
 
-## WindowRelay browser extension ("WindowRelay tab audio")
+## WindowRelay browser extension ("WindowRelay — Put one window on your TV. Keep using your PC.")
 
 The extension does not collect, store, sell or transmit any personal data.
 

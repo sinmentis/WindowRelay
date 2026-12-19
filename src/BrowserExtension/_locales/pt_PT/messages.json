@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay: som do separador" },
+  "extName": { "message": "WindowRelay — Uma janela na sua TV. Continue a usar o PC." },
   "extDescription": { "message": "Requer a aplicação gratuita WindowRelay para Windows. Envia só o som de um separador para a TV onde o WindowRelay transmite." },
   "commandDescription": { "message": "Abrir o painel de som dos separadores" },
   "actionActive": { "message": "O som deste separador está a tocar na TV." },

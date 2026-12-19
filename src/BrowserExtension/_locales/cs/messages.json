@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay – zvuk karty" },
+  "extName": { "message": "WindowRelay — Jedno okno na televizi. Počítač dál používáte." },
   "extDescription": { "message": "Vyžaduje bezplatnou aplikaci WindowRelay pro Windows. Pošle do televize zvuk jen z jedné karty." },
   "commandDescription": { "message": "Otevřít panel zvuku karet" },
   "actionActive": { "message": "Zvuk této karty hraje v televizi." },

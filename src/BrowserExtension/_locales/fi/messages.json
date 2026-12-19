@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay välilehden ääni" },
+  "extName": { "message": "WindowRelay — Yksi ikkuna televisioon. Käytä tietokonetta normaalisti." },
   "extDescription": { "message": "Vaatii ilmaisen WindowRelay-sovelluksen Windowsiin. Lähettää vain yhden välilehden äänen WindowRelayn käyttämään televisioon." },
   "commandDescription": { "message": "Avaa välilehden äänipaneeli" },
   "actionActive": { "message": "Tämän välilehden ääni soi televisiossa." },

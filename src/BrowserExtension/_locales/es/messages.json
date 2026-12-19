@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay: sonido de pestaña" },
+  "extName": { "message": "WindowRelay — Una ventana en tu TV. Sigue usando tu PC." },
   "extDescription": { "message": "Requiere la app gratuita WindowRelay para Windows. Envía solo el sonido de una pestaña a la TV a la que transmite WindowRelay." },
   "commandDescription": { "message": "Abrir el panel de sonido de pestañas" },
   "actionActive": { "message": "El sonido de esta pestaña se reproduce en la TV." },

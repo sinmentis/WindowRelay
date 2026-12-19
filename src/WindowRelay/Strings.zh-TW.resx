@@ -444,7 +444,7 @@
     <value>瀏覽器沒有回應。請在分頁上按 WindowRelay 擴充功能圖示，或到設定精靈檢查快速鍵。</value>
   </data>
   <data name="TabAudioDisconnected" xml:space="preserve">
-    <value>瀏覽器擴充功能沒有回應，瀏覽器聲音仍在電腦上。請在瀏覽器的擴充功能頁面重新載入「WindowRelay 分頁聲音」。</value>
+    <value>瀏覽器擴充功能沒有回應，瀏覽器聲音仍在電腦上。請在瀏覽器的擴充功能頁面重新載入 WindowRelay。</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>瀏覽器分頁聲音</value>

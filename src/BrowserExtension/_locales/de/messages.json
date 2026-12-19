@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay Tab-Ton" },
+  "extName": { "message": "WindowRelay — Ein Fenster auf den Fernseher. Den PC weiter nutzen." },
   "extDescription": { "message": "Benötigt die kostenlose WindowRelay-App für Windows. Sendet nur den Ton eines Tabs an den Fernseher, auf den WindowRelay überträgt." },
   "commandDescription": { "message": "Tab-Ton-Bereich öffnen" },
   "actionActive": { "message": "Der Ton dieses Tabs läuft auf dem Fernseher." },
@@ -11,7 +11,7 @@
   "errPermission": { "message": "Der Browser zeigt der Erweiterung die Namen der Audiogeräte noch nicht. Klicken Sie einmal auf dieser Seite auf „Zulassen“ (oder stellen Sie in den Website-Einstellungen der Erweiterung „Mikrofon“ auf „Zulassen“)." },
   "errDevice": { "message": "Der Browser hat keine Audioausgabe namens „$1“." },
   "errGrant": { "message": "Berechtigung nicht erteilt: $1" },
-  "errNoBackground": { "message": "Der Hintergrund der Erweiterung reagiert nicht. Öffne die Erweiterungsseite des Browsers und lade WindowRelay Tab-Ton neu." },
+  "errNoBackground": { "message": "Der Hintergrund der Erweiterung reagiert nicht. Öffne die Erweiterungsseite des Browsers und lade WindowRelay neu." },
   "optionsIntro": { "message": "Während WindowRelay ein Browserfenster auf den Fernseher überträgt, klicken Sie in einem Tab auf diese Erweiterung, um nur dessen Ton an den Fernseher zu senden. Alles andere läuft weiter auf diesem PC." },
   "optionsAppOk": { "message": "Verbunden" },
   "optionsSession": { "message": "Fernseher" },

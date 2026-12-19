@@ -54,7 +54,7 @@ browser keeps playing on your PC.
 **One-time setup (per browser).** Tray menu → **Browser tab audio...** opens a guide that checks
 each step live:
 1. *Install the extension*: **Get from Chrome Web Store** opens the
-   [WindowRelay tab audio](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
+   [WindowRelay extension](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
    page in that browser (Edge can install from there too); click *Add to Chrome*. Without the store,
    **Install manually** opens `chrome://extensions` and copies the bundled extension folder path:
    turn on *Developer mode*, click *Load unpacked* and paste the path.
@@ -102,7 +102,7 @@ Windows 按程序切换声音。投屏 Chrome 或 Edge 时，WindowRelay 改用�
 - **首次设置（每个浏览器一次）**：托盘菜单 →“浏览器标签页声音...”
   打开设置向导，每一步完成后会自动打勾：
   1. 安装扩展：点“从 Chrome 应用商店安装”，在该浏览器里打开
-     [WindowRelay tab audio](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
+     [WindowRelay 扩展](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
      商店页（Edge 也能从这里装），点“添加至 Chrome”。无法访问商店时点“手动安装”：向导打开 `chrome://extensions`
      并把扩展文件夹路径复制到剪贴板，开启“开发者模式”→“加载已解压的扩展程序”→ 粘贴路径。
      如果先装了扩展，扩展的设置页会给出 WindowRelay 下载链接，App 启动后自动检测到。

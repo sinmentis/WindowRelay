@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay: звук вкладки" },
+  "extName": { "message": "WindowRelay — Одно окно на телевизор. Компьютер остаётся за вами." },
   "extDescription": { "message": "Нужно бесплатное приложение WindowRelay для Windows. Передаёт на телевизор звук только одной вкладки." },
   "commandDescription": { "message": "Открыть панель звука вкладок" },
   "actionActive": { "message": "Звук этой вкладки играет на телевизоре." },

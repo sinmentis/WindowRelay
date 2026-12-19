@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay – dźwięk karty" },
+  "extName": { "message": "WindowRelay — Jedno okno na telewizor. Dalej korzystaj z komputera." },
   "extDescription": { "message": "Wymaga darmowej aplikacji WindowRelay dla Windows. Wysyła na telewizor dźwięk tylko z jednej karty." },
   "commandDescription": { "message": "Otwórz panel dźwięku kart" },
   "actionActive": { "message": "Dźwięk tej karty gra na telewizorze." },

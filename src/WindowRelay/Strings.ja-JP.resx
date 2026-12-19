@@ -445,7 +445,7 @@
     <value>ブラウザーがタブの音声を送り始めませんでした。タブで WindowRelay 拡張機能のアイコンをクリックするか、セットアップ ガイドでショートカットを確認してください。</value>
   </data>
   <data name="TabAudioDisconnected" xml:space="preserve">
-    <value>ブラウザー拡張機能が応答しないため、ブラウザーの音声はこの PC に残ります。ブラウザーの拡張機能ページで WindowRelay タブ音声を再読み込みしてください。</value>
+    <value>ブラウザー拡張機能が応答しないため、ブラウザーの音声はこの PC に残ります。ブラウザーの拡張機能ページで WindowRelay を再読み込みしてください。</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>ブラウザーのタブ音声</value>

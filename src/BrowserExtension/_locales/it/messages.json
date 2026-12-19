@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay: audio della scheda" },
+  "extName": { "message": "WindowRelay — Una finestra sulla TV. Continua a usare il PC." },
   "extDescription": { "message": "Richiede l'app gratuita WindowRelay per Windows. Invia l'audio di una sola scheda alla TV su cui trasmette WindowRelay." },
   "commandDescription": { "message": "Apri il pannello audio delle schede" },
   "actionActive": { "message": "L'audio di questa scheda è in riproduzione sulla TV." },

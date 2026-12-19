@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "WindowRelay: som da guia" },
+  "extName": { "message": "WindowRelay — Uma janela na sua TV. Continue usando o PC." },
   "extDescription": { "message": "Requer o app gratuito WindowRelay para Windows. Envia só o som de uma guia para a TV em que o WindowRelay está transmitindo." },
   "commandDescription": { "message": "Abrir o painel de som das guias" },
   "actionActive": { "message": "O som desta guia está tocando na TV." },
