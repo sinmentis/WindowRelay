@@ -445,6 +445,9 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Il browser non ha iniziato a inviare l'audio della scheda. Fai clic sull'icona dell'estensione WindowRelay nella scheda o controlla la scorciatoia nella guida alla configurazione.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>L'estensione del browser non risponde, quindi l'audio del browser resta su questo PC. Ricarica WindowRelay nella pagina delle estensioni del browser.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Audio delle schede del browser</value>
   </data>

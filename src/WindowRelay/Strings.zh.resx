@@ -445,6 +445,9 @@
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>浏览器没有响应。请在标签页上点 WindowRelay 扩展图标，或到设置向导检查快捷键。</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>浏览器扩展没有响应，浏览器声音仍在电脑上。请在浏览器的扩展程序页面重新加载“WindowRelay 标签页声音”。</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>浏览器标签页声音</value>
   </data>

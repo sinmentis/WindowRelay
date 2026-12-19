@@ -536,6 +536,12 @@ namespace OnTopReplica {
             }
         }
         
+        internal static string TabAudioDisconnected {
+            get {
+                return ResourceManager.GetString("TabAudioDisconnected", resourceCulture);
+            }
+        }
+        
         internal static string TabAudioWizardTitle {
             get {
                 return ResourceManager.GetString("TabAudioWizardTitle", resourceCulture);

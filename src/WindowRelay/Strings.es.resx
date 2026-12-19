@@ -445,6 +445,9 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>El navegador no empezó a enviar el sonido de la pestaña. Haz clic en el icono de la extensión WindowRelay en la pestaña o revisa el atajo en la guía de configuración.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>La extensión del navegador no responde, así que el sonido del navegador sigue en este PC. Vuelve a cargar WindowRelay en la página de extensiones del navegador.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Sonido de pestañas del navegador</value>
   </data>

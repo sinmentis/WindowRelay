@@ -98,14 +98,34 @@ namespace OnTopReplica.TvMode {
 
             if (_tabAudioStart != null)
                 return Strings.TabAudioStarting;
-            var status = TabAudioBridge.Instance?.StatusOf(_session.TabAudioBrowserPath);
+            var bridge = TabAudioBridge.Instance;
+            var path = _session.TabAudioBrowserPath;
+            var status = bridge?.StatusOf(path);
             if (status?.Capturing == true)
                 return string.Format(Strings.TabAudioActive, status.CaptureTitle ?? "");
-            return TabAudioReady(status) ? Strings.TabAudioNoResponse : Strings.TabAudioNeedsSetup;
+            if (TabAudioReady(status))
+                return Strings.TabAudioNoResponse;
+            //Set up earlier in this run but gone now: the browser stopped the extension's background
+            if (status == null && bridge?.KnownShortcutOf(path) != null)
+                return Strings.TabAudioDisconnected;
+            return Strings.TabAudioNeedsSetup;
         }
 
         private static bool TabAudioReady(TabAudioBridge.BrowserStatus status) =>
             status?.DevicesVisible == true && TabAudioBrowsers.ParseShortcut(status.Shortcut) != null;
+
+        /// <summary>
+        /// Shortcut to press in the browser to start sending the cast tab's audio, or null when it cannot
+        /// be started from WindowRelay.
+        /// </summary>
+        /// <param name="status">Status of the connected extension, or null when it is not connected.</param>
+        /// <param name="knownShortcut">Shortcut the extension reported earlier in this run, if any.</param>
+        internal static string CaptureShortcut(TabAudioBridge.BrowserStatus status, string knownShortcut) {
+            if (status != null)
+                return status.Capturing || !TabAudioReady(status) ? null : status.Shortcut;
+            //The keyboard command also wakes up an idle extension, which then reconnects and starts
+            return TabAudioBrowsers.ParseShortcut(knownShortcut) != null ? knownShortcut : null;
+        }
 
         CancellationTokenSource _tabAudioStart;
 
@@ -133,17 +153,20 @@ namespace OnTopReplica.TvMode {
                 var status = bridge.StatusOf(path);
                 if (status?.Capturing == true)
                     bridge.StopCapture(path);
-                for (int i = 0; i < 10 && (status?.Capturing == true || !TabAudioReady(status)); i++) {
+                for (int i = 0; i < 10 && (status?.Capturing == true || CaptureShortcut(status, bridge.KnownShortcutOf(path)) == null); i++) {
                     await Task.Delay(100, token);
                     status = bridge.StatusOf(path);
                 }
-                if (status?.Capturing == true || !TabAudioReady(status))
+                var shortcut = CaptureShortcut(status, bridge.KnownShortcutOf(path));
+                if (shortcut == null)
                     return;
 
                 //Chromium requires a user gesture in the target browser to start tab capture.
+                //A disconnected extension first has to start its native host, which takes longer.
                 attemptedShortcut = true;
-                bool pressed = await TabAudioBrowsers.PressShortcut(window, status.Shortcut, token);
-                for (int i = 0; pressed && i < 30 && bridge.StatusOf(path)?.Capturing != true; i++)
+                int waitSteps = status == null ? 80 : 30;
+                bool pressed = await TabAudioBrowsers.PressShortcut(window, shortcut, token);
+                for (int i = 0; pressed && i < waitSteps && bridge.StatusOf(path)?.Capturing != true; i++)
                     await Task.Delay(100, token);
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) {

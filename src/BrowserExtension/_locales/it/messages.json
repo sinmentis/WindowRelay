@@ -12,6 +12,7 @@
   "errPermission": { "message": "Il browser non mostra ancora all'estensione i nomi dei dispositivi audio. Fai clic una volta su “Consenti” in questa pagina (oppure imposta “Microfono” su “Consenti” nelle impostazioni sito dell'estensione)." },
   "errDevice": { "message": "Il browser non ha nessuna uscita audio chiamata “$1”." },
   "errGrant": { "message": "Autorizzazione non concessa: $1" },
+  "errNoBackground": { "message": "La parte in background dell'estensione non risponde. Apri la pagina delle estensioni del browser e ricarica WindowRelay." },
   "optionsIntro": { "message": "Mentre WindowRelay trasmette una finestra del browser alla TV, fai clic su questa estensione in una scheda per inviare alla TV solo l'audio di quella scheda. Tutto il resto continua a suonare su questo PC." },
   "optionsAppOk": { "message": "Connesso" },
   "optionsSession": { "message": "TV" },

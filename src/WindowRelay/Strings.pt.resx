@@ -445,6 +445,9 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>O navegador não começou a enviar o som do separador. Clique no ícone da extensão WindowRelay no separador ou verifique o atalho no guia de configuração.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>A extensão do navegador não responde, por isso o som do navegador fica neste PC. Recarregue o WindowRelay na página de extensões do navegador.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Som dos separadores do navegador</value>
   </data>

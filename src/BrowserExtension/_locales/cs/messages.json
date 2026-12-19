@@ -12,6 +12,7 @@
   "errPermission": { "message": "Prohlížeč zatím rozšíření neukazuje názvy zvukových zařízení. Jednou na této stránce klikněte na „Povolit“ (nebo v nastavení webu rozšíření nastavte „Mikrofon“ na „Povolit“)." },
   "errDevice": { "message": "Prohlížeč nemá zvukový výstup s názvem „$1“." },
   "errGrant": { "message": "Oprávnění nebylo uděleno: $1" },
+  "errNoBackground": { "message": "Pozadí rozšíření nereaguje. Otevřete stránku rozšíření v prohlížeči a znovu načtěte WindowRelay." },
   "optionsIntro": { "message": "Když WindowRelay zobrazuje okno prohlížeče na televizi, klikněte na kartě na toto rozšíření a do televize půjde zvuk jen z této karty. Vše ostatní dál hraje na tomto počítači." },
   "optionsAppOk": { "message": "Připojeno" },
   "optionsSession": { "message": "Televize" },

@@ -27,6 +27,7 @@ static class Program {
             StartupRegistrationRoundTrip();
             UpdatePastAnInUseBackup();
             FailedUpdatePreservesPendingBackups();
+            TabAudioCaptureShortcut();
             if (args.Contains("--native"))
                 NativePlacement();
             if (args.Contains("--cast-fullscreen"))
@@ -57,6 +58,19 @@ static class Program {
     static SettingsData ReadSettings(string json) {
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
         return (SettingsData)new DataContractJsonSerializer(typeof(SettingsData)).ReadObject(stream);
+    }
+
+    static void TabAudioCaptureShortcut() {
+        var ready = new TabAudioBridge.BrowserStatus { Shortcut = "Ctrl+Shift+U", DevicesVisible = true, Known = true };
+        Equal("Ctrl+Shift+U", RemoteForm.CaptureShortcut(ready, "Alt+Shift+Y"), "a connected extension's current shortcut is pressed");
+        Equal(null, RemoteForm.CaptureShortcut(new TabAudioBridge.BrowserStatus { Shortcut = "Ctrl+Shift+U", DevicesVisible = true, Capturing = true }, null),
+            "nothing is pressed while the tab is already sent");
+        Equal(null, RemoteForm.CaptureShortcut(new TabAudioBridge.BrowserStatus { Shortcut = "Ctrl+Shift+U", DevicesVisible = false }, "Alt+Shift+Y"),
+            "a connected extension without audio output names is not started");
+        Equal("Alt+Shift+Y", RemoteForm.CaptureShortcut(null, "Alt+Shift+Y"),
+            "a disconnected extension seen earlier is woken up with its last shortcut");
+        Equal(null, RemoteForm.CaptureShortcut(null, null), "an extension never seen is not pressed blindly");
+        Equal(null, RemoteForm.CaptureShortcut(null, ""), "an extension without a shortcut cannot be woken up");
     }
 
     static void StartupRegistrationRoundTrip() {

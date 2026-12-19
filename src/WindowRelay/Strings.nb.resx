@@ -444,6 +444,9 @@ Programmet krever Windows Vista Home Premium eller nyere.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Nettleseren begynte ikke å sende lyden fra fanen. Klikk på ikonet til WindowRelay-utvidelsen i fanen, eller sjekk hurtigtasten i oppsettveiviseren.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>Nettleserutvidelsen svarer ikke, så nettleserlyden blir på denne PC-en. Last inn WindowRelay på nytt på nettleserens utvidelsesside.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Lyd fra nettleserfaner</value>
   </data>

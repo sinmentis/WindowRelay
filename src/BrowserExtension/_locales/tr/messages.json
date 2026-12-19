@@ -12,6 +12,7 @@
   "errPermission": { "message": "Tarayıcı, ses cihazlarının adlarını uzantıya henüz göstermiyor. Bu sayfada bir kez “İzin ver”i tıklayın (veya uzantının site ayarlarında “Mikrofon”u “İzin ver” yapın)." },
   "errDevice": { "message": "Tarayıcıda “$1” adlı bir ses çıkışı yok." },
   "errGrant": { "message": "İzin verilmedi: $1" },
+  "errNoBackground": { "message": "Uzantının arka planı yanıt vermiyor. Tarayıcının uzantılar sayfasını açın ve WindowRelay'i yeniden yükleyin." },
   "optionsIntro": { "message": "WindowRelay bir tarayıcı penceresini TV'ye yansıtırken, bir sekmede bu uzantıyı tıklayarak yalnızca o sekmenin sesini TV'ye gönderin. Diğer her şey bu bilgisayarda çalmaya devam eder." },
   "optionsAppOk": { "message": "Bağlı" },
   "optionsSession": { "message": "TV" },

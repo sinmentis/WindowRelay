@@ -12,6 +12,7 @@
   "errPermission": { "message": "Selain ei vielä näytä äänilaitteiden nimiä laajennukselle. Valitse tällä sivulla kerran ”Salli” (tai aseta laajennuksen sivustoasetuksissa ”Mikrofoni”-asetukseksi ”Salli”)." },
   "errDevice": { "message": "Selaimessa ei ole äänen ulostuloa nimeltä ”$1”." },
   "errGrant": { "message": "Lupaa ei myönnetty: $1" },
+  "errNoBackground": { "message": "Laajennuksen tausta ei vastaa. Avaa selaimen laajennussivu ja lataa WindowRelay uudelleen." },
   "optionsIntro": { "message": "Kun WindowRelay lähettää selainikkunaa televisioon, napsauta tätä laajennusta välilehdellä, niin televisioon lähetetään vain sen välilehden ääni. Kaikki muu soi edelleen tällä tietokoneella." },
   "optionsAppOk": { "message": "Yhdistetty" },
   "optionsSession": { "message": "Televisio" },

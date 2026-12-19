@@ -12,6 +12,7 @@
   "errPermission": { "message": "The browser does not show audio device names to the extension yet. Click \"Allow\" on this page once (or set \"Microphone\" to \"Allow\" in the extension's site settings)." },
   "errDevice": { "message": "The browser has no audio output named \"$1\"." },
   "errGrant": { "message": "Permission was not granted: $1" },
+  "errNoBackground": { "message": "The extension's background is not responding. Open the browser's Extensions page and reload WindowRelay tab audio." },
   "optionsIntro": { "message": "While WindowRelay casts a browser window to the TV, click this extension on a tab to send only that tab's sound to the TV. Everything else keeps playing on this PC." },
   "optionsAppOk": { "message": "Connected" },
   "optionsSession": { "message": "TV" },

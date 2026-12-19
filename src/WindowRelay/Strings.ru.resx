@@ -444,6 +444,9 @@
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Браузер не начал передавать звук вкладки. Нажмите значок расширения WindowRelay на вкладке или проверьте сочетание клавиш в мастере настройки.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>Расширение браузера не отвечает, поэтому звук браузера остаётся на этом компьютере. Перезагрузите WindowRelay на странице расширений браузера.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Звук вкладки браузера</value>
   </data>

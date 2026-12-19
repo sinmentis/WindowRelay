@@ -12,6 +12,7 @@
   "errPermission": { "message": "点一次“允许”，扩展才能找到电视的声音输出（也可以在扩展的网站设置里把“麦克风”设为“允许”）。" },
   "errDevice": { "message": "找不到名为“$1”的声音输出。" },
   "errGrant": { "message": "未获得授权：$1" },
+  "errNoBackground": { "message": "扩展后台没有响应。请打开浏览器的扩展程序页面，重新加载 WindowRelay 标签页声音。" },
   "optionsIntro": { "message": "用 WindowRelay 投屏浏览器时，只让一个标签页在电视上出声，其他声音留在电脑上。" },
   "optionsAppOk": { "message": "已连接" },
   "optionsSession": { "message": "电视" },

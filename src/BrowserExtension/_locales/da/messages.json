@@ -12,6 +12,7 @@
   "errPermission": { "message": "Browseren viser endnu ikke lydenhedernes navne for udvidelsen. Klik på „Tillad“ på denne side én gang (eller sæt „Mikrofon“ til „Tillad“ i udvidelsens webstedsindstillinger)." },
   "errDevice": { "message": "Browseren har ingen lydudgang ved navn „$1“." },
   "errGrant": { "message": "Tilladelsen blev ikke givet: $1" },
+  "errNoBackground": { "message": "Udvidelsens baggrund svarer ikke. Åbn browserens side med udvidelser, og genindlæs WindowRelay." },
   "optionsIntro": { "message": "Mens WindowRelay sender et browservindue til tv'et, kan du klikke på denne udvidelse på en fane for kun at sende lyden fra den fane til tv'et. Alt andet spiller videre på denne pc." },
   "optionsAppOk": { "message": "Forbundet" },
   "optionsSession": { "message": "Tv" },

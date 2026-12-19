@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated: 7 December 2026_
+_Last updated: 19 December 2026_
 
 ## WindowRelay browser extension ("WindowRelay tab audio")
 
@@ -15,6 +15,8 @@ The extension does not collect, store, sell or transmit any personal data.
 - **Native messaging** is used only to talk to the WindowRelay app installed on the same computer:
   whether it is casting, which audio output is the TV, and whether a tab's sound is being sent.
 - **Storage** holds only the state of the current capture, for the current browser session.
+- **Alarms** only wake the extension up once a minute to reconnect to WindowRelay if the browser
+  stopped it.
 
 The extension has no analytics and loads no remote code.
 

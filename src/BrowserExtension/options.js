@@ -10,6 +10,10 @@ document.documentElement.lang = chrome.i18n.getUILanguage();
 
 let state = null;
 let grantMessage = null;
+let refreshing = false;
+
+// getState answers within a few seconds even without the host; longer means the background is not running
+const BACKGROUND_REPLY_MS = 6000;
 
 async function shortcut() {
   const commands = await chrome.commands.getAll();
@@ -22,9 +26,30 @@ function show(el, text, ok) {
 }
 
 async function refresh() {
-  state = await chrome.runtime.sendMessage({ target: 'background', type: 'getState' }).catch(() => null);
-  if (!state)
+  if (refreshing)
     return;
+  refreshing = true;
+  try {
+    await refreshNow();
+  }
+  finally {
+    refreshing = false;
+  }
+}
+
+async function getState() {
+  const timeout = new Promise(resolve => setTimeout(resolve, BACKGROUND_REPLY_MS, null));
+  return Promise.race([chrome.runtime.sendMessage({ target: 'background', type: 'getState' }).catch(() => null), timeout]);
+}
+
+async function refreshNow() {
+  state = await getState();
+  if (!state) {
+    // Chrome sometimes leaves an extension's service worker unable to start until it is reloaded
+    $('error').hidden = false;
+    $('error').textContent = t('errNoBackground');
+    return;
+  }
 
   // Without the native host the app is not installed (or was never started to register itself)
   if (!state.hostConnected)

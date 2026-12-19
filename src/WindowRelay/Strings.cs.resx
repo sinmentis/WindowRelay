@@ -444,6 +444,9 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Prohlížeč nezačal posílat zvuk karty. Klikněte na kartě na ikonu rozšíření WindowRelay nebo zkontrolujte zkratku v průvodci nastavením.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>Rozšíření prohlížeče nereaguje, takže zvuk prohlížeče zůstává v počítači. Znovu načtěte WindowRelay na stránce rozšíření v prohlížeči.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Zvuk karty prohlížeče</value>
   </data>

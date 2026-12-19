@@ -12,6 +12,7 @@
   "errPermission": { "message": "Przeglądarka nie udostępnia jeszcze rozszerzeniu nazw urządzeń audio. Kliknij raz „Zezwalaj” na tej stronie (albo w ustawieniach witryny rozszerzenia ustaw „Mikrofon” na „Zezwalaj”)." },
   "errDevice": { "message": "Przeglądarka nie ma wyjścia audio o nazwie „$1”." },
   "errGrant": { "message": "Nie udzielono uprawnienia: $1" },
+  "errNoBackground": { "message": "Tło rozszerzenia nie odpowiada. Otwórz stronę rozszerzeń przeglądarki i załaduj ponownie WindowRelay." },
   "optionsIntro": { "message": "Gdy WindowRelay wyświetla okno przeglądarki na telewizorze, kliknij to rozszerzenie na karcie, aby wysłać na telewizor dźwięk tylko z niej. Cała reszta dalej gra na tym komputerze." },
   "optionsAppOk": { "message": "Połączono" },
   "optionsSession": { "message": "Telewizor" },

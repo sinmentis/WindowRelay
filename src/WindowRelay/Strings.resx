@@ -445,6 +445,9 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>The browser did not start sending the tab's sound. Click the WindowRelay extension icon on the tab, or check the shortcut in the setup guide.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>The browser extension is not responding, so browser sound stays on this PC. Reload WindowRelay tab audio on the browser's Extensions page.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Browser tab sound</value>
   </data>

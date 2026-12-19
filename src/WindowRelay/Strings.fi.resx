@@ -339,6 +339,9 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Selain ei alkanut lähettää välilehden ääntä. Napsauta välilehdellä WindowRelay-laajennuksen kuvaketta tai tarkista pikanäppäin käyttöönotto-ohjeesta.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>Selainlaajennus ei vastaa, joten selaimen ääni jää tähän tietokoneeseen. Lataa WindowRelay uudelleen selaimen laajennussivulla.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Selaimen välilehden ääni</value>
   </data>

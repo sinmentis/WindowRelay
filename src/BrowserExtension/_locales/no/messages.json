@@ -12,6 +12,7 @@
   "errPermission": { "message": "Nettleseren viser ikke navnene på lydenhetene til utvidelsen ennå. Klikk på «Tillat» på denne siden én gang (eller sett «Mikrofon» til «Tillat» i nettstedsinnstillingene for utvidelsen)." },
   "errDevice": { "message": "Nettleseren har ingen lydutgang som heter «$1»." },
   "errGrant": { "message": "Tillatelsen ble ikke gitt: $1" },
+  "errNoBackground": { "message": "Bakgrunnen til utvidelsen svarer ikke. Åpne nettleserens utvidelsesside og last inn WindowRelay på nytt." },
   "optionsIntro": { "message": "Mens WindowRelay sender et nettleservindu til TV-en, kan du klikke på denne utvidelsen i en fane for å sende bare lyden fra den fanen til TV-en. Alt annet spilles videre på denne PC-en." },
   "optionsAppOk": { "message": "Tilkoblet" },
   "optionsSession": { "message": "TV" },

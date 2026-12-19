@@ -12,6 +12,7 @@
   "errPermission": { "message": "按一次「允許」，擴充功能才能找到電視的聲音輸出（也可以在擴充功能的網站設定裡把「麥克風」設為「允許」）。" },
   "errDevice": { "message": "找不到名為「$1」的聲音輸出。" },
   "errGrant": { "message": "未取得授權：$1" },
+  "errNoBackground": { "message": "擴充功能背景沒有回應。請開啟瀏覽器的擴充功能頁面，重新載入 WindowRelay 分頁聲音。" },
   "optionsIntro": { "message": "用 WindowRelay 投放瀏覽器時，只讓一個分頁在電視上出聲，其他聲音留在電腦上。" },
   "optionsAppOk": { "message": "已連線" },
   "optionsSession": { "message": "電視" },

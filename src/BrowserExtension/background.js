@@ -7,7 +7,12 @@ import { UNINSTALL_URL } from './links.js';
 
 const HOST_NAME = 'com.sinmentis.windowrelay';
 const RECONNECT_MS = 10000;
-const SESSION_WAIT_MS = 1500;
+// A cold start of the host (launch, pipe, hello, session) can take a few seconds
+const SESSION_WAIT_MS = 5000;
+const OFFSCREEN_REPLY_MS = 2000;
+// Timers die with the service worker; an alarm wakes it up again to reconnect
+const WATCHDOG_ALARM = 'reconnect';
+const WATCHDOG_MINUTES = 1;
 
 const state = {
   hostConnected: false,
@@ -24,7 +29,7 @@ let settlePort = () => { };
 let reconnectTimer = null;
 let creatingOffscreen = null;
 let stateWaiters = [];
-const restored = restoreCapture();
+const restored = restoreCapture().catch(e => console.warn('Unable to restore the capture state:', e.message));
 
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
 
@@ -81,6 +86,8 @@ async function onHostMessage(message) {
       state.appConnected = !!message.connected;
       if (!state.appConnected) {
         state.session = { active: false, deviceName: null };
+        // WindowRelay exited or crashed: nothing will end this capture, so the tab would stay muted
+        await stopCapture('app gone');
       }
       else {
         reportCapture();
@@ -321,7 +328,8 @@ async function restoreCapture() {
 
   let capturing = false;
   if (await hasOffscreen()) {
-    const status = await toOffscreen({ type: 'status' }).catch(() => null);
+    const timeout = new Promise(resolve => setTimeout(resolve, OFFSCREEN_REPLY_MS, null));
+    const status = await Promise.race([toOffscreen({ type: 'status' }).catch(() => null), timeout]);
     capturing = !!status?.capturing;
   }
   if (capturing) {
@@ -402,4 +410,12 @@ chrome.runtime.onInstalled.addListener(details => {
 });
 chrome.runtime.setUninstallURL(UNINSTALL_URL).catch(() => { });
 chrome.runtime.onStartup.addListener(connect);
+chrome.alarms.onAlarm.addListener(alarm => {
+  if (alarm.name === WATCHDOG_ALARM)
+    connect();
+});
+chrome.alarms.get(WATCHDOG_ALARM).then(alarm => {
+  if (!alarm)
+    chrome.alarms.create(WATCHDOG_ALARM, { periodInMinutes: WATCHDOG_MINUTES });
+});
 connect();

@@ -47,6 +47,8 @@ namespace OnTopReplica.TvMode {
 
         readonly SynchronizationContext _ui;
         readonly List<Client> _clients = new List<Client>();
+        //Browser executable -> last shortcut its extension reported, kept after it disconnects
+        readonly Dictionary<string, string> _knownShortcuts = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         readonly CancellationTokenSource _stop = new CancellationTokenSource();
         bool _sessionActive;
         string _deviceName;
@@ -116,6 +118,14 @@ namespace OnTopReplica.TvMode {
                 CaptureTitle = best.Title,
                 ExtensionId = best.ExtensionId,
             };
+        }
+
+        /// <summary>
+        /// Last shortcut the extension of this browser reported during this run, kept after it disconnects
+        /// (empty when it reported none); null when it never connected.
+        /// </summary>
+        public string KnownShortcutOf(string browserPath) {
+            return browserPath != null && _knownShortcuts.TryGetValue(browserPath, out var shortcut) ? shortcut : null;
         }
 
         /// <summary>Asks every extension to report its status again (e.g. after the user changed a setting).</summary>
@@ -209,6 +219,8 @@ namespace OnTopReplica.TvMode {
                 case "hello":
                     client.Browser = (string)message["browser"];
                     _clients.Add(client);
+                    if (client.Browser != null)
+                        _knownShortcuts.TryAdd(client.Browser, "");
                     Log.Write("Browser extension connected ({0})", client.Browser ?? "unknown browser");
                     _ = SendAsync(client, SessionMessage(client));
                     break;
@@ -227,6 +239,8 @@ namespace OnTopReplica.TvMode {
                     var shortcut = (string)message["shortcut"];
                     var devices = (string)message["devices"];
                     client.ExtensionId = (string)message["id"] ?? client.ExtensionId;
+                    if (client.Browser != null && !string.IsNullOrEmpty(shortcut))
+                        _knownShortcuts[client.Browser] = shortcut;
                     if (shortcut == client.Shortcut && devices == client.Devices)
                         return;
                     client.Shortcut = shortcut;

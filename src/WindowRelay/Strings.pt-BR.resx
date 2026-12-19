@@ -448,6 +448,9 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>O navegador não começou a enviar o som da guia. Clique no ícone da extensão WindowRelay na guia ou confira o atalho no assistente de configuração.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>A extensão do navegador não responde, então o som do navegador fica neste PC. Recarregue o WindowRelay na página de extensões do navegador.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Som das guias do navegador</value>
   </data>

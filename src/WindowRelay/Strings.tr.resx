@@ -444,6 +444,9 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Tarayıcı sekmenin sesini göndermeye başlamadı. Sekmede WindowRelay uzantısının simgesini tıklayın veya kurulum kılavuzundaki kısayolu kontrol edin.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>Tarayıcı uzantısı yanıt vermiyor, bu yüzden tarayıcı sesi bu bilgisayarda kalır. Tarayıcının uzantılar sayfasında WindowRelay'i yeniden yükleyin.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Tarayıcı sekmesi sesi</value>
   </data>

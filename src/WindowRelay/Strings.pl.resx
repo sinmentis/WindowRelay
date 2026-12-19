@@ -444,6 +444,9 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Przeglądarka nie zaczęła wysyłać dźwięku karty. Kliknij ikonę rozszerzenia WindowRelay na karcie lub sprawdź skrót w kreatorze konfiguracji.</value>
   </data>
+  <data name="TabAudioDisconnected" xml:space="preserve">
+    <value>Rozszerzenie przeglądarki nie odpowiada, więc dźwięk przeglądarki pozostaje na tym komputerze. Załaduj ponownie WindowRelay na stronie rozszerzeń przeglądarki.</value>
+  </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Dźwięk karty przeglądarki</value>
   </data>

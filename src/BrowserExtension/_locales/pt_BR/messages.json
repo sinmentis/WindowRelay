@@ -12,6 +12,7 @@
   "errPermission": { "message": "O navegador ainda não mostra à extensão os nomes dos dispositivos de áudio. Clique uma vez em “Permitir” nesta página (ou defina “Microfone” como “Permitir” nas configurações do site da extensão)." },
   "errDevice": { "message": "O navegador não tem nenhuma saída de áudio chamada “$1”." },
   "errGrant": { "message": "A permissão não foi concedida: $1" },
+  "errNoBackground": { "message": "O segundo plano da extensão não responde. Abra a página de extensões do navegador e recarregue o WindowRelay." },
   "optionsIntro": { "message": "Enquanto o WindowRelay transmite uma janela do navegador para a TV, clique nesta extensão em uma guia para enviar só o som dela para a TV. Todo o resto continua tocando neste PC." },
   "optionsAppOk": { "message": "Conectado" },
   "optionsSession": { "message": "TV" },

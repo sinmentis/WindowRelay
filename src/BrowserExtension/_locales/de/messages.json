@@ -12,6 +12,7 @@
   "errPermission": { "message": "Der Browser zeigt der Erweiterung die Namen der Audiogeräte noch nicht. Klicken Sie einmal auf dieser Seite auf „Zulassen“ (oder stellen Sie in den Website-Einstellungen der Erweiterung „Mikrofon“ auf „Zulassen“)." },
   "errDevice": { "message": "Der Browser hat keine Audioausgabe namens „$1“." },
   "errGrant": { "message": "Berechtigung nicht erteilt: $1" },
+  "errNoBackground": { "message": "Der Hintergrund der Erweiterung reagiert nicht. Öffne die Erweiterungsseite des Browsers und lade WindowRelay Tab-Ton neu." },
   "optionsIntro": { "message": "Während WindowRelay ein Browserfenster auf den Fernseher überträgt, klicken Sie in einem Tab auf diese Erweiterung, um nur dessen Ton an den Fernseher zu senden. Alles andere läuft weiter auf diesem PC." },
   "optionsAppOk": { "message": "Verbunden" },
   "optionsSession": { "message": "Fernseher" },
