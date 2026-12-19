@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="light dark">
   <style>
     :root {
-      font: 15px/1.5 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif; color-scheme: light dark;
+      font: 18px/1.5 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif; color-scheme: light dark;
       --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --link: #0969da; --raised: #f6f8fa;
       --ok: #1a7f37; --warn: #9a6700; --bad: #d1242f; --idle: #0969da; --off: #818b98;
       --focus: #0969da;
@@ -15,12 +15,12 @@
         --ok: #3fb950; --warn: #d29922; --bad: #f85149; --idle: #4493f8; --off: #656c76; --focus: #4493f8; }
     }
     * { box-sizing: border-box; }
-    body { width: 340px; margin: 0; padding: 14px 16px 12px; color: var(--fg); }
+    body { width: 400px; margin: 0; padding: 16px 18px 14px; color: var(--fg); }
 
     header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-    header img { width: 22px; height: 22px; }
+    header img { width: 26px; height: 26px; }
     header b { font-weight: 600; }
-    #version { color: var(--muted); font-size: 13px; }
+    #version { color: var(--muted); font-size: 16px; }
 
     #hero { --tone: var(--idle); display: flex; gap: 12px; align-items: flex-start; padding: 14px;
       border-radius: 10px; border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
@@ -38,15 +38,15 @@
 
     #rows { list-style: none; padding: 0; margin: 12px 0 14px; }
     #rows:empty { display: none; }
-    #rows li { display: flex; align-items: center; gap: 10px; min-height: 36px; border-bottom: 1px solid var(--line); }
+    #rows li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--line); }
     #rows li:last-child { border-bottom: 0; }
-    .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--off); }
+    .dot { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--off); }
     .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
     .k { color: var(--muted); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex-shrink: 3; }
     .v { margin-left: auto; flex-shrink: 0; max-width: 65%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
     .v.dim { font-weight: 400; color: var(--muted); }
 
-    button { position: relative; display: block; width: 100%; min-height: 42px; padding: 9px 14px; font: inherit; font-weight: 600;
+    button { position: relative; display: block; width: 100%; min-height: 50px; padding: 10px 16px; font: inherit; font-weight: 600;
       border-radius: 8px; border: 1px solid; cursor: pointer; transition: background-color .15s, border-color .15s, opacity .15s; }
     button + button { margin-top: 8px; }
     button.go   { background: #1f883d; border-color: #1a7f37; color: #fff; }
@@ -64,7 +64,7 @@
     @keyframes spin { to { transform: rotate(1turn); } }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-    #note { color: var(--muted); font-size: 13px; margin: 8px 0 0; text-align: center; }
+    #note { color: var(--muted); font-size: 16px; margin: 8px 0 0; text-align: center; }
     #note:empty { display: none; }
 
     footer { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
