@@ -35,6 +35,8 @@ if ((Test-Path $installDir) -or (Get-Autostart) -or ($hostKeys | Where-Object { 
     throw 'WindowRelay is already installed or registered for this user; refusing to touch it.'
 }
 New-Item -ItemType Directory -Force $logDir | Out-Null
+# Fresh CI images may not have a Run key yet; the app creates it on demand.
+if (-not (Test-Path $runKey)) { New-Item -Force $runKey | Out-Null }
 
 Invoke-Msiexec 'install' '/i', "`"$Msi`""
 Assert (Test-Path $exe) 'WindowRelay.exe installed'
