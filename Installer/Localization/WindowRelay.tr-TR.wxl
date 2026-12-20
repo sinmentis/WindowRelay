@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="tr-TR" Codepage="1254" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1055" />
+  <String Id="WRTagline" Value="Tek pencere TV'de. Bilgisayarı kullanmaya devam edin." />
+  <String Id="WRWelcomeText" Value="[ProductName] tek bir pencereyi TV'ye taşır, geri kalan her şey bilgisayarda kalır.&#13;&#10;&#13;&#10;• TV'de veya ikinci monitörde tam ekran&#13;&#10;• TV'de yalnızca o uygulamanın sesi çalar&#13;&#10;• Canlı önizlemeden kontrol edin; işaretçi TV'de hiç görünmez&#13;&#10;• Her pencere için resim içinde resim&#13;&#10;&#13;&#10;Ücretsiz ve açık kaynak." />
+  <String Id="WRExitText" Value="WindowRelay hazır. Başlat menüsünden açın; bildirim alanında çalışır.&#13;&#10;&#13;&#10;İpucu: TV'yi bağlayın, Win+P'ye basın, Genişlet'i seçin ve ardından WindowRelay'da bir pencere seçin." />
+  <String Id="WRStarOnGitHub" Value="GitHub'da WindowRelay'a yıldız verin" />
+  <String Id="WRSupportOnKofi" Value="Geliştirmeyi Ko-fi'de destekleyin" />
+  <String Id="InstallDirDlgDescription" Value="[ProductName] uygulamasının yükleneceği yeri seçin." />
+  <String Id="InstallDirDlgFolderLabel" Value="[ProductName] aşağıdaki klasöre yüklenecek. Klasörün adı WindowRelay değilse bir WindowRelay alt klasörü oluşturulur." />
+  <String Id="WRDowngradeError" Value="WindowRelay'ın daha yeni bir sürümü zaten yüklü." />
+  <String Id="WRDotNetRequired" Value="WindowRelay için .NET 10 Desktop Runtime (x64) gerekir. https://dotnet.microsoft.com/download/dotnet/10.0 adresinden yükleyin ve bu yükleyiciyi yeniden çalıştırın." />
+  <String Id="WRLaunchApp" Value="WindowRelay'ı başlat" />
+</WixLocalization>

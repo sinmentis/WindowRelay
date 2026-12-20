@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ru-RU" Codepage="1251" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1049" />
+  <String Id="WRTagline" Value="Одно окно на телевизор. Компьютер остаётся за вами." />
+  <String Id="WRWelcomeText" Value="[ProductName] выводит одно окно на телевизор, а всё остальное остаётся на компьютере.&#13;&#10;&#13;&#10;• Полный экран на телевизоре или втором мониторе&#13;&#10;• На телевизоре звучит только это приложение&#13;&#10;• Управление через живое превью; указатель мыши никогда не появляется на телевизоре&#13;&#10;• Картинка в картинке для любого окна&#13;&#10;&#13;&#10;Бесплатно и с открытым исходным кодом." />
+  <String Id="WRExitText" Value="WindowRelay готов к работе. Запустите его из меню «Пуск»; он работает в области уведомлений.&#13;&#10;&#13;&#10;Совет: подключите телевизор, нажмите Win+P, выберите «Расширить» и затем выберите окно в WindowRelay." />
+  <String Id="WRStarOnGitHub" Value="Поставьте WindowRelay звезду на GitHub" />
+  <String Id="WRSupportOnKofi" Value="Поддержите разработку на Ko-fi" />
+  <String Id="InstallDirDlgDescription" Value="Выберите папку для установки [ProductName]." />
+  <String Id="InstallDirDlgFolderLabel" Value="Установить [ProductName] в папку ниже. Если папка называется не WindowRelay, будет создана вложенная папка WindowRelay." />
+  <String Id="WRDowngradeError" Value="Уже установлена более новая версия WindowRelay." />
+  <String Id="WRDotNetRequired" Value="Для WindowRelay требуется .NET 10 Desktop Runtime (x64). Установите его с https://dotnet.microsoft.com/download/dotnet/10.0 и запустите этот установщик снова." />
+  <String Id="WRLaunchApp" Value="Запустить WindowRelay" />
+</WixLocalization>

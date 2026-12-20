@@ -35,7 +35,7 @@ jobs:
       - name: Build installer (MSI)
         run: dotnet build Installer\WindowRelay.Msi.wixproj -c Release
 
-      - name: Smoke test MSI (install, upgrade, uninstall, NSIS takeover)
+      - name: Smoke test MSI (install, upgrade, uninstall, NSIS takeover, custom folder, language)
         shell: pwsh
         run: Installer\Test-Msi.ps1 -Msi Installer\bin\x64\Release\WindowRelay.msi
 
@@ -60,9 +60,9 @@ jobs:
             WindowRelay (formerly OnTopReplicaPlusPlus) lets you control a window on another screen
             with separate per-app audio, or keep a live picture-in-picture window on your desktop.
 
-            - **WindowRelay.msi**: installer (per-user, no admin rights) with a Start menu shortcut.
-              Silent install: `msiexec /i WindowRelay.msi /qn`. It also upgrades installs made by the former
-              WindowRelay-Setup.exe, keeping your settings.
+            - **WindowRelay.msi**: installer (per-user, no admin rights) in 16 languages, with a choosable
+              install folder and a Start menu shortcut. Silent install: `msiexec /i WindowRelay.msi /qn`.
+              It also upgrades installs made by the former WindowRelay-Setup.exe, keeping your settings.
             - **portable.zip**: extract and run without installation.
             - **SHA256SUMS.txt**: checksums of all files above.
 

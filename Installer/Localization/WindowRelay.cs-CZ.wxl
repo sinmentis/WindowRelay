@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="cs-CZ" Codepage="1250" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1029" />
+  <String Id="WRTagline" Value="Jedno okno na televizi. Počítač dál používáte." />
+  <String Id="WRWelcomeText" Value="[ProductName] přenese jedno okno na televizi a vše ostatní zůstane na počítači.&#13;&#10;&#13;&#10;• Celá obrazovka na televizi nebo druhém monitoru&#13;&#10;• Na televizi hraje jen zvuk této aplikace&#13;&#10;• Ovládání z živého náhledu; ukazatel myši se na televizi nikdy neobjeví&#13;&#10;• Obraz v obraze pro libovolné okno&#13;&#10;&#13;&#10;Zdarma a s otevřeným zdrojovým kódem." />
+  <String Id="WRExitText" Value="WindowRelay je připraven. Spusťte ho z nabídky Start; běží v oznamovací oblasti.&#13;&#10;&#13;&#10;Tip: připojte televizi, stiskněte Win+P, zvolte Rozšířit a pak ve WindowRelay vyberte okno." />
+  <String Id="WRStarOnGitHub" Value="Dejte WindowRelay hvězdičku na GitHubu" />
+  <String Id="WRSupportOnKofi" Value="Podpořte vývoj na Ko-fi" />
+  <String Id="InstallDirDlgDescription" Value="Vyberte, kam nainstalovat [ProductName]." />
+  <String Id="InstallDirDlgFolderLabel" Value="Nainstalovat [ProductName] do níže uvedené složky. Pokud se složka nejmenuje WindowRelay, vytvoří se podsložka WindowRelay." />
+  <String Id="WRDowngradeError" Value="Novější verze WindowRelay je již nainstalována." />
+  <String Id="WRDotNetRequired" Value="WindowRelay vyžaduje .NET 10 Desktop Runtime (x64). Nainstalujte ho z https://dotnet.microsoft.com/download/dotnet/10.0 a poté spusťte tento instalační program znovu." />
+  <String Id="WRLaunchApp" Value="Spustit WindowRelay" />
+</WixLocalization>

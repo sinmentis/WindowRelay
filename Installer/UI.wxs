@@ -1,0 +1,113 @@
+<!--
+  Wizard: Welcome (feature highlights), Destination folder, Ready, Progress, Finish (links + launch option).
+  Based on WixUI_InstallDir (WiX v6) with branded Welcome and Finish pages; texts come from Localization\*.wxl.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <WixVariable Id="WixUIBannerBmp" Value="Assets\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="Assets\dialog.bmp" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <CustomActionRef Id="WixUIValidatePath_X64" />
+
+    <UI Id="WindowRelayUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="9" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+
+      <DialogRef Id="BrowseDlg" />
+      <DialogRef Id="DiskCostDlg" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="InstallDirDlg" />
+      <DialogRef Id="InvalidDirDlg" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+
+      <Dialog Id="WRWelcomeDlg" Width="370" Height="270" Title="!(loc.WelcomeDlg_Title)">
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)">
+          <Publish Property="WixUI_InstallMode" Value="Update" Condition="Installed AND PATCH" />
+          <Publish Event="NewDialog" Value="InstallDirDlg" Condition="NOT Installed" />
+          <Publish Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+        <Control Id="Bitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="234" TabSkip="no" Text="!(loc.WelcomeDlgBitmap)" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Disabled="yes" Text="!(loc.WixUIBack)" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="373" Height="0" />
+        <Control Id="Title" Type="Text" X="135" Y="20" Width="220" Height="40" Transparent="yes" NoPrefix="yes" Text="!(loc.WelcomeDlgTitle)" />
+        <Control Id="Description" Type="Text" X="135" Y="64" Width="225" Height="165" Transparent="yes" NoPrefix="yes" Text="!(loc.WRWelcomeText)"
+                 ShowCondition="NOT Installed OR NOT PATCH" HideCondition="Installed AND PATCH" />
+        <Control Id="PatchDescription" Type="Text" X="135" Y="64" Width="220" Height="60" Transparent="yes" NoPrefix="yes" Text="!(loc.WelcomeUpdateDlgDescriptionUpdate)"
+                 ShowCondition="Installed AND PATCH" HideCondition="NOT Installed OR NOT PATCH" />
+      </Dialog>
+
+      <Dialog Id="WRExitDlg" Width="370" Height="270" Title="!(loc.ExitDialog_Title)">
+        <Control Id="Finish" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="!(loc.WixUIFinish)">
+          <Publish Event="DoAction" Value="LaunchApp" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+          <Publish Event="EndDialog" Value="Return" Order="999" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Disabled="yes" Text="!(loc.WixUICancel)" />
+        <Control Id="Bitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="234" TabSkip="no" Text="!(loc.ExitDialogBitmap)" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Disabled="yes" Text="!(loc.WixUIBack)" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="373" Height="0" />
+        <Control Id="Title" Type="Text" X="135" Y="20" Width="220" Height="40" Transparent="yes" NoPrefix="yes" Text="!(loc.ExitDialogTitle)" />
+        <Control Id="Description" Type="Text" X="135" Y="64" Width="225" Height="80" Transparent="yes" NoPrefix="yes" Text="!(loc.WRExitText)"
+                 Hidden="yes" ShowCondition="NOT Installed" />
+        <Control Id="MaintenanceDescription" Type="Text" X="135" Y="64" Width="220" Height="40" Transparent="yes" NoPrefix="yes" Text="!(loc.ExitDialogDescription)"
+                 Hidden="yes" ShowCondition="Installed" />
+        <Control Id="StarLink" Type="Hyperlink" X="135" Y="152" Width="220" Height="12" Transparent="yes"
+                 Text="&lt;a href=&quot;https://github.com/sinmentis/WindowRelay&quot;&gt;!(loc.WRStarOnGitHub)&lt;/a&gt;" />
+        <Control Id="SupportLink" Type="Hyperlink" X="135" Y="168" Width="220" Height="12" Transparent="yes"
+                 Text="&lt;a href=&quot;https://ko-fi.com/sinmentis&quot;&gt;!(loc.WRSupportOnKofi)&lt;/a&gt;" />
+        <!-- Checkbox controls paint an opaque background, so keep it box-sized and label it with transparent text. -->
+        <Control Id="LaunchCheckBox" Type="CheckBox" X="135" Y="202" Width="10" Height="10" Hidden="yes" Property="WIXUI_EXITDIALOGOPTIONALCHECKBOX"
+                 CheckBoxValue="1" ShowCondition="NOT Installed" />
+        <Control Id="LaunchCheckBoxText" Type="Text" X="149" Y="201" Width="206" Height="12" Hidden="yes" Transparent="yes" NoPrefix="yes"
+                 Text="!(loc.WRLaunchApp)" ShowCondition="NOT Installed" />
+      </Dialog>
+
+      <!-- Always install into a dedicated WindowRelay folder, so uninstall can safely remove the whole folder. -->
+      <Publish Dialog="InstallDirDlg" Control="Next" Property="INSTALLFOLDER" Value="[INSTALLFOLDER]WindowRelay\" Order="1"
+               Condition="NOT (INSTALLFOLDER ~&gt;&gt; &quot;\WindowRelay\&quot; OR INSTALLFOLDER ~&gt;&gt; &quot;\WindowRelay&quot;) AND INSTALLFOLDER &gt;&gt; &quot;\&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Property="INSTALLFOLDER" Value="[INSTALLFOLDER]\WindowRelay\" Order="2"
+               Condition="NOT (INSTALLFOLDER ~&gt;&gt; &quot;\WindowRelay\&quot; OR INSTALLFOLDER ~&gt;&gt; &quot;\WindowRelay&quot;) AND NOT (INSTALLFOLDER &gt;&gt; &quot;\&quot;)" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="DoAction" Value="WixUIValidatePath_X64" Order="3" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="SpawnDialog" Value="InvalidDirDlg" Order="4" Condition="WIXUI_INSTALLDIR_VALID&lt;&gt;&quot;1&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="SetTargetPath" Value="[WIXUI_INSTALLDIR]" Order="5" Condition="WIXUI_INSTALLDIR_VALID=&quot;1&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="6" Condition="WIXUI_INSTALLDIR_VALID=&quot;1&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WRWelcomeDlg" />
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Property="_BrowseProperty" Value="[WIXUI_INSTALLDIR]" Order="1" />
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Event="SpawnDialog" Value="BrowseDlg" Order="2" />
+
+      <Publish Dialog="BrowseDlg" Control="OK" Event="DoAction" Value="WixUIValidatePath_X64" Order="1" />
+      <Publish Dialog="BrowseDlg" Control="OK" Event="SpawnDialog" Value="InvalidDirDlg" Order="2" Condition="WIXUI_INSTALLDIR_VALID&lt;&gt;&quot;1&quot;" />
+      <Publish Dialog="BrowseDlg" Control="OK" Event="SetTargetPath" Value="[_BrowseProperty]" Order="3" />
+      <Publish Dialog="BrowseDlg" Control="OK" Event="EndDialog" Value="Return" Order="4" />
+
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg" Order="1" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2" Condition="Installed AND NOT PATCH" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WRWelcomeDlg" Order="2" Condition="Installed AND PATCH" />
+
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+
+      <InstallUISequence>
+        <Show Dialog="WRWelcomeDlg" Before="ProgressDlg" Condition="NOT Installed OR PATCH" />
+        <Show Dialog="WRExitDlg" OnExit="success" />
+      </InstallUISequence>
+      <AdminUISequence>
+        <Show Dialog="WRExitDlg" OnExit="success" />
+      </AdminUISequence>
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Fragment>
+</Wix>

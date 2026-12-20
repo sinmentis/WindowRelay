@@ -17,12 +17,22 @@ It can also keep a small always-on-top copy of any window on your screen (pictur
 
 ## Download
 Get it from [Releases](https://github.com/sinmentis/WindowRelay/releases): the installer
-(`WindowRelay.msi`, per-user, no admin rights; silent install: `msiexec /i WindowRelay.msi /qn`), or the
-portable zip (just unzip and run). Each release lists SHA-256 checksums in `SHA256SUMS.txt`.
+(`WindowRelay.msi`, per-user, no admin rights), or the portable zip (just unzip and run). Each release lists SHA-256 checksums in `SHA256SUMS.txt`.
 Needs Windows 10/11 and the
 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 After that, the app checks for new versions itself and updates with one click
 (tray menu → Check for updates).
+
+The installer speaks the same 16 languages as the app and follows your Windows display language.
+You can pick the install folder; it always installs into a folder named `WindowRelay`, so
+uninstalling never touches anything else. For scripted installs:
+
+| Goal | Command |
+|---|---|
+| Silent install | `msiexec /i WindowRelay.msi /qn` |
+| Custom folder | `msiexec /i WindowRelay.msi /qn INSTALLFOLDER="D:\Apps\WindowRelay\"` |
+| Force a language | `msiexec /i WindowRelay.msi ProductLanguage=1041` (Windows LCID, e.g. 1031 German) |
+| Skip the .NET check | `msiexec /i WindowRelay.msi /qn SKIPDOTNETCHECK=1` |
 
 If an older version reports that it cannot access `WindowRelay.exe.old` while updating,
 fully quit Chrome or Edge (including background processes) and retry the update.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="en-US" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1033" />
+  <String Id="WRTagline" Value="Put one window on your TV. Keep using your PC." />
+  <String Id="WRWelcomeText" Value="[ProductName] puts one window on your TV and keeps everything else on your PC.&#13;&#10;&#13;&#10;• Full screen on your TV or a second monitor&#13;&#10;• Only that app's sound plays on the TV&#13;&#10;• Control it from a live preview; the pointer never shows on the TV&#13;&#10;• Picture-in-picture for any window&#13;&#10;&#13;&#10;Free and open source." />
+  <String Id="WRExitText" Value="WindowRelay is ready. Start it from the Start menu; it runs in the notification area.&#13;&#10;&#13;&#10;Tip: connect your TV, press Win+P, choose Extend, then pick a window in WindowRelay." />
+  <String Id="WRStarOnGitHub" Value="Star WindowRelay on GitHub" />
+  <String Id="WRSupportOnKofi" Value="Support development on Ko-fi" />
+  <String Id="InstallDirDlgDescription" Value="Choose where to install [ProductName]." />
+  <String Id="InstallDirDlgFolderLabel" Value="Install [ProductName] to the folder below. If the folder is not named WindowRelay, a WindowRelay subfolder is created." />
+  <String Id="WRDowngradeError" Value="A newer version of WindowRelay is already installed." />
+  <String Id="WRDotNetRequired" Value="WindowRelay requires the .NET 10 Desktop Runtime (x64). Install it from https://dotnet.microsoft.com/download/dotnet/10.0, then run this installer again." />
+  <String Id="WRLaunchApp" Value="Launch WindowRelay" />
+</WixLocalization>

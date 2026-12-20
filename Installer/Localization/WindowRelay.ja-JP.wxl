@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ja-JP" Codepage="932" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1041" />
+  <String Id="WRTagline" Value="1つのウィンドウだけをテレビに。PCはそのまま使えます" />
+  <String Id="WRWelcomeText" Value="[ProductName] は 1 つのウィンドウだけをテレビに映し、ほかの作業は PC でそのまま続けられます。&#13;&#10;&#13;&#10;・テレビやセカンド モニターに全画面表示&#13;&#10;・テレビから流れるのはそのアプリの音だけ&#13;&#10;・ライブ プレビューから操作でき、マウス ポインターはテレビに表示されません&#13;&#10;・どのウィンドウもピクチャー イン ピクチャーで表示&#13;&#10;&#13;&#10;無料のオープンソース ソフトウェアです。" />
+  <String Id="WRExitText" Value="WindowRelay の準備ができました。スタート メニューから起動すると、通知領域で動作します。&#13;&#10;&#13;&#10;ヒント: テレビを接続して Win+P を押し、「拡張」を選んでから、WindowRelay でウィンドウを選んでください。" />
+  <String Id="WRStarOnGitHub" Value="GitHub で WindowRelay にスターを付ける" />
+  <String Id="WRSupportOnKofi" Value="Ko-fi で開発を支援する" />
+  <String Id="InstallDirDlgDescription" Value="[ProductName] のインストール先を選んでください。" />
+  <String Id="InstallDirDlgFolderLabel" Value="[ProductName] を次のフォルダーにインストールします。フォルダー名が WindowRelay でない場合は、WindowRelay サブフォルダーが作成されます。" />
+  <String Id="WRDowngradeError" Value="より新しいバージョンの WindowRelay が既にインストールされています。" />
+  <String Id="WRDotNetRequired" Value="WindowRelay には .NET 10 デスクトップ ランタイム (x64) が必要です。https://dotnet.microsoft.com/download/dotnet/10.0 からインストールしてから、このインストーラーをもう一度実行してください。" />
+  <String Id="WRLaunchApp" Value="WindowRelay を起動する" />
+</WixLocalization>

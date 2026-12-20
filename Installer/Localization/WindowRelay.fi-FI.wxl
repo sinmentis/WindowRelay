@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="fi-FI" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1035" />
+  <String Id="WRTagline" Value="Yksi ikkuna televisioon. Käytä tietokonetta normaalisti." />
+  <String Id="WRWelcomeText" Value="[ProductName] näyttää yhden ikkunan televisiossa, ja kaikki muu pysyy tietokoneella.&#13;&#10;&#13;&#10;• Koko näyttö televisiossa tai toisella näytöllä&#13;&#10;• Televisiosta kuuluu vain sen sovelluksen ääni&#13;&#10;• Ohjaa reaaliaikaisesta esikatselusta; osoitin ei koskaan näy televisiossa&#13;&#10;• Kuva kuvassa -tila mille tahansa ikkunalle&#13;&#10;&#13;&#10;Ilmainen ja avointa lähdekoodia." />
+  <String Id="WRExitText" Value="WindowRelay on valmis. Käynnistä se Käynnistä-valikosta; se toimii ilmoitusalueella.&#13;&#10;&#13;&#10;Vinkki: liitä televisio, paina Win+P, valitse Laajenna ja valitse sitten ikkuna WindowRelayssa." />
+  <String Id="WRStarOnGitHub" Value="Anna WindowRelaylle tähti GitHubissa" />
+  <String Id="WRSupportOnKofi" Value="Tue kehitystä Ko-fissa" />
+  <String Id="InstallDirDlgDescription" Value="Valitse [ProductName]-sovelluksen asennuskansio." />
+  <String Id="InstallDirDlgFolderLabel" Value="Asenna [ProductName] alla olevaan kansioon. Jos kansion nimi ei ole WindowRelay, sen alle luodaan WindowRelay-kansio." />
+  <String Id="WRDowngradeError" Value="WindowRelaysta on jo asennettu uudempi versio." />
+  <String Id="WRDotNetRequired" Value="WindowRelay tarvitsee .NET 10 Desktop Runtimen (x64). Asenna se osoitteesta https://dotnet.microsoft.com/download/dotnet/10.0 ja suorita tämä asennusohjelma sitten uudelleen." />
+  <String Id="WRLaunchApp" Value="Käynnistä WindowRelay" />
+</WixLocalization>

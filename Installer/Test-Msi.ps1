@@ -1,5 +1,6 @@
 <#
-  Smoke test for WindowRelay.msi: install, same-version upgrade, uninstall, and takeover of a former NSIS install.
+  Smoke test for WindowRelay.msi: install, same-version upgrade, uninstall, takeover of a former NSIS install,
+  custom folder with an explicit language, and the shared-folder uninstall guard.
   Usage: Installer\Test-Msi.ps1 -Msi Installer\bin\x64\Release\WindowRelay.msi
   Refuses to run if WindowRelay is already installed or registered for the current user.
 #>
@@ -80,3 +81,30 @@ Assert ((Get-Autostart) -eq "`"$exe`"") 'autostart kept on migration'
 Invoke-Msiexec 'uninstall-migrated' '/x', "`"$Msi`""
 Assert (-not (Test-Path $installDir)) 'migrated install folder removed'
 Assert (-not (Get-Autostart)) 'autostart removed after migration'
+
+# Custom folder and an explicitly chosen language (Japanese). ProductLanguage picks the embedded
+# language transform; TRANSFORMS=:<LCID> would stack on top of the one Windows already chose.
+$customRoot = Join-Path ([IO.Path]::GetTempPath()) 'WindowRelay msi test'
+$customDir = Join-Path $customRoot 'WindowRelay'
+Remove-Item -Recurse -Force $customRoot -ErrorAction SilentlyContinue
+Invoke-Msiexec 'install-custom' '/i', "`"$Msi`"", "INSTALLFOLDER=`"$customDir\`"", 'ProductLanguage=1041'
+Assert (Test-Path (Join-Path $customDir 'WindowRelay.exe')) 'installed to the chosen folder'
+Assert (-not (Test-Path $installDir)) 'default folder left untouched'
+$registered = Get-ChildItem 'HKCU:\Software\Microsoft\Installer\Products' | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object ProductName -eq 'WindowRelay'
+Assert ($registered.Language -eq 1041) 'Japanese language transform applied'
+Invoke-Msiexec 'upgrade-custom' '/i', "`"$Msi`""
+Assert (Test-Path (Join-Path $customDir 'WindowRelay.exe')) 'upgrade keeps the chosen folder'
+Assert (-not (Test-Path $installDir)) 'upgrade does not move to the default folder'
+Set-Content (Join-Path $customDir 'WindowRelay.exe.0123.old') 'leftover'
+Invoke-Msiexec 'uninstall-custom' '/x', "`"$Msi`""
+Assert (-not (Test-Path $customDir)) 'chosen WindowRelay folder removed'
+
+# A folder that is not a dedicated WindowRelay folder (scripted install) must never be swept.
+$shared = Join-Path $customRoot 'Shared'
+New-Item -ItemType Directory -Force $shared | Out-Null
+Set-Content (Join-Path $shared 'keep.txt') 'not ours'
+Invoke-Msiexec 'install-shared' '/i', "`"$Msi`"", "INSTALLFOLDER=`"$shared\`""
+Invoke-Msiexec 'uninstall-shared' '/x', "`"$Msi`""
+Assert (Test-Path (Join-Path $shared 'keep.txt')) 'unrelated files in a shared folder kept on uninstall'
+Assert (-not (Test-Path (Join-Path $shared 'WindowRelay.exe'))) 'WindowRelay files removed from the shared folder'
+Remove-Item -Recurse -Force $customRoot

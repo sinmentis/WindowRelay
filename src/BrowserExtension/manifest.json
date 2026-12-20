@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "WindowRelay",
   "description": "__MSG_extDescription__",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "default_locale": "en",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA02aLm2mdItxv9fpqdYhRlHoPOgo+/eKUSVS2DacrVxqQfUZwS9x64qr8fdnKn50Vt6oH1cyGFnYZStCIQlJiOw/s9lUZtHBkaAgAhqNWtJTgN3y3j/MUuyB+y/TiJhxcboNe67nuNbJMJBQ33EjP4NuHVa35iA7UdKHWVKR+6Ebzzbr8BL+5KogD9Y2691cWhtWIuWyxVhhAxdVY+k0AYupcuuJtX7184/M5QuXz/uMS1K3RvT345Y7uVfr9aNE2akXz22NB4KIuIz0cO9kfKD2lUE8St9b6tSJrnt6qoFpB5+AQpKcYELyJoY1C7+onfPIDlTDvxllPimc2Iex1IQIDAQAB",

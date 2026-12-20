@@ -1,7 +1,7 @@
 <!--
   Per-user MSI package. Run "dotnet publish" first (see .github/workflows/release.yml), then:
     dotnet build Installer\WindowRelay.Msi.wixproj -c Release
-  Output: Installer\bin\x64\Release\WindowRelay.msi
+  Output: Installer\bin\x64\Release\WindowRelay.msi (all languages; per-culture packages are in the culture subfolders)
 -->
 <Project Sdk="WixToolset.Sdk/6.0.2">
   <PropertyGroup>
@@ -11,6 +11,8 @@
     <!-- Single source of truth: the app's AssemblyVersion (major.minor.build). -->
     <ProductVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\src\WindowRelay\Properties\AssemblyInfo.cs')), 'AssemblyVersion\("(\d+\.\d+\.\d+)').Groups[1].Value)</ProductVersion>
     <DefineConstants>ProductVersion=$(ProductVersion);PublishDir=$(PublishDir)</DefineConstants>
+    <!-- One package per culture; Build-MultilingualMsi.ps1 merges them. en-US (first) is the base language. -->
+    <Cultures>en-US;cs-CZ;da-DK;de-DE;es-ES;fi-FI;it-IT;ja-JP;nb-NO;pl-PL;pt-BR;pt-PT;ru-RU;tr-TR;zh-CN;zh-TW</Cultures>
     <!-- Per-user packages keep files under %LOCALAPPDATA%; each harvested file is its own key path by design.
          ICE61: same-version upgrades are intentional (MajorUpgrade AllowSameVersionUpgrades). -->
     <SuppressIces>ICE38;ICE61;ICE64;ICE91</SuppressIces>
@@ -25,5 +27,9 @@
   <Target Name="CheckPublishOutput" BeforeTargets="Build">
     <Error Condition="'$(ProductVersion)' == ''" Text="Could not read AssemblyVersion from src\WindowRelay\Properties\AssemblyInfo.cs." />
     <Error Condition="!Exists('$(PublishDir)WindowRelay.exe')" Text="$(PublishDir)WindowRelay.exe not found. Run dotnet publish first." />
+  </Target>
+
+  <Target Name="MergeCultures" AfterTargets="Build">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)Build-MultilingualMsi.ps1&quot; -BuildDir &quot;$(OutDir.TrimEnd('\'))&quot; -Cultures &quot;$(Cultures)&quot; -Output &quot;$(OutDir)$(OutputName).msi&quot;" />
   </Target>
 </Project>

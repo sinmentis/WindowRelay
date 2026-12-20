@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="nb-NO" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1044" />
+  <String Id="WRTagline" Value="Ett vindu på TV-en. Bruk PC-en som vanlig." />
+  <String Id="WRWelcomeText" Value="[ProductName] sender ett vindu til TV-en, mens alt annet blir på PC-en.&#13;&#10;&#13;&#10;• Fullskjerm på TV-en eller en ekstra skjerm&#13;&#10;• Bare lyden fra den appen spilles på TV-en&#13;&#10;• Styr det fra en direkte forhåndsvisning; pekeren vises aldri på TV-en&#13;&#10;• Bilde-i-bilde for alle vinduer&#13;&#10;&#13;&#10;Gratis og åpen kildekode." />
+  <String Id="WRExitText" Value="WindowRelay er klart. Start det fra Start-menyen; det kjører i varslingsområdet.&#13;&#10;&#13;&#10;Tips: Koble til TV-en, trykk Win+P, velg Utvid, og velg deretter et vindu i WindowRelay." />
+  <String Id="WRStarOnGitHub" Value="Gi WindowRelay en stjerne på GitHub" />
+  <String Id="WRSupportOnKofi" Value="Støtt utviklingen på Ko-fi" />
+  <String Id="InstallDirDlgDescription" Value="Velg hvor [ProductName] skal installeres." />
+  <String Id="InstallDirDlgFolderLabel" Value="Installer [ProductName] i mappen nedenfor. Hvis mappen ikke heter WindowRelay, opprettes en undermappe WindowRelay." />
+  <String Id="WRDowngradeError" Value="En nyere versjon av WindowRelay er allerede installert." />
+  <String Id="WRDotNetRequired" Value="WindowRelay krever .NET 10 Desktop Runtime (x64). Installer det fra https://dotnet.microsoft.com/download/dotnet/10.0, og kjør deretter dette installasjonsprogrammet på nytt." />
+  <String Id="WRLaunchApp" Value="Start WindowRelay" />
+</WixLocalization>

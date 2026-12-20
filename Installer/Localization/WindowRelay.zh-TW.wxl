@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="zh-TW" Codepage="950" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductLanguage" Value="1028" />
+  <String Id="WRTagline" Value="只把選取的視窗和它的聲音送到電視，電腦上照常做別的事" />
+  <String Id="WRWelcomeText" Value="[ProductName] 只把一個視窗送到電視上，電腦上的其他事情照常進行。&#13;&#10;&#13;&#10;‧ 在電視或第二台螢幕上全螢幕顯示&#13;&#10;‧ 電視只播放這個應用程式的聲音&#13;&#10;‧ 透過即時預覽操控，滑鼠指標不會出現在電視上&#13;&#10;‧ 任何視窗都能以子母畫面顯示&#13;&#10;&#13;&#10;免費且開放原始碼。" />
+  <String Id="WRExitText" Value="WindowRelay 已準備就緒。從「開始」功能表啟動後，它會在通知區域執行。&#13;&#10;&#13;&#10;提示：連接電視，按 Win+P 選擇「延伸」，然後在 WindowRelay 中選擇一個視窗。" />
+  <String Id="WRStarOnGitHub" Value="在 GitHub 上為 WindowRelay 加顆星" />
+  <String Id="WRSupportOnKofi" Value="在 Ko-fi 上支持開發" />
+  <String Id="InstallDirDlgDescription" Value="選擇 [ProductName] 的安裝位置。" />
+  <String Id="InstallDirDlgFolderLabel" Value="將 [ProductName] 安裝到以下資料夾。如果資料夾名稱不是 WindowRelay，會自動在其中建立 WindowRelay 子資料夾。" />
+  <String Id="WRDowngradeError" Value="已安裝較新版本的 WindowRelay。" />
+  <String Id="WRDotNetRequired" Value="WindowRelay 需要 .NET 10 桌面執行階段 (x64)。請從 https://dotnet.microsoft.com/download/dotnet/10.0 安裝，然後重新執行此安裝程式。" />
+  <String Id="WRLaunchApp" Value="啟動 WindowRelay" />
+</WixLocalization>
