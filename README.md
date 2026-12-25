@@ -78,8 +78,10 @@ each step live:
    tab capture, since browsers require a user action. If the browser left it empty because another
    extension uses it, set any shortcut in `chrome://extensions/shortcuts`.
 
-**Every day, only WindowRelay.** Select the TV's sound output and start casting. If the extension
-isn't ready, casting still shows the picture, but browser sound stays on your PC. Click the
+**Every day, only WindowRelay.** Select the TV's sound output and start casting. WindowRelay
+presses the configured extension shortcut automatically; you don't need to click the Chrome or
+Edge toolbar. If the extension can't use the selected output, casting still shows the picture,
+but browser sound stays on your PC. Click the
 extension icon on the tab to see at a glance whether WindowRelay, the cast, the TV output and the tab
 are ready, and to start or stop sending its audio. Stopping the cast restores local audio.
 
@@ -122,8 +124,9 @@ Windows 按程序切换声音。投屏 Chrome 或 Edge 时，WindowRelay 改用�
      不会录音，没有麦克风也可以。
   3. 快捷键：WindowRelay 通过扩展快捷键（默认 Alt+Shift+Y）启动标签页声音，因为浏览器要求由用户操作触发。
      如果被其他扩展占用而留空，在 `chrome://extensions/shortcuts` 随便设一个。
-- **日常只用 WindowRelay**：选好电视的声音输出后开始投屏即可。扩展未就绪时，画面照常投屏，
-  浏览器声音留在电脑上。在该标签页点扩展图标，会弹出状态面板，一眼看到 WindowRelay、投屏、电视声音输出和
+- **日常只用 WindowRelay**：选好电视的声音输出后开始投屏，WindowRelay 会自动触发已绑定的扩展快捷键，
+  不用再点 Chrome 或 Edge 的扩展图标。如果扩展无法使用所选输出，画面照常投屏，浏览器声音留在电脑上。
+  在该标签页点扩展图标，会弹出状态面板，一眼看到 WindowRelay、投屏、电视声音输出和
   这个标签页是否就绪，并可一键开始或停止发送声音；停止投屏后声音恢复到电脑。
 - 正在送声音的标签页里视频全屏时，整个浏览器窗口会一起全屏，电视上只显示视频。
 

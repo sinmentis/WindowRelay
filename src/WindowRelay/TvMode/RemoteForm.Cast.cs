@@ -121,8 +121,10 @@ namespace OnTopReplica.TvMode {
         /// <param name="status">Status of the connected extension, or null when it is not connected.</param>
         /// <param name="knownShortcut">Shortcut the extension reported earlier in this run, if any.</param>
         internal static string CaptureShortcut(TabAudioBridge.BrowserStatus status, string knownShortcut) {
-            if (status != null)
-                return status.Capturing || !TabAudioReady(status) ? null : status.Shortcut;
+            if (status != null) {
+                //The extension checks the actual output before capturing. Its permission status is only a setup hint.
+                return status.Capturing || TabAudioBrowsers.ParseShortcut(status.Shortcut) == null ? null : status.Shortcut;
+            }
             //The keyboard command also wakes up an idle extension, which then reconnects and starts
             return TabAudioBrowsers.ParseShortcut(knownShortcut) != null ? knownShortcut : null;
         }

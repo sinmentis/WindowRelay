@@ -65,8 +65,10 @@ static class Program {
         Equal("Ctrl+Shift+U", RemoteForm.CaptureShortcut(ready, "Alt+Shift+Y"), "a connected extension's current shortcut is pressed");
         Equal(null, RemoteForm.CaptureShortcut(new TabAudioBridge.BrowserStatus { Shortcut = "Ctrl+Shift+U", DevicesVisible = true, Capturing = true }, null),
             "nothing is pressed while the tab is already sent");
-        Equal(null, RemoteForm.CaptureShortcut(new TabAudioBridge.BrowserStatus { Shortcut = "Ctrl+Shift+U", DevicesVisible = false }, "Alt+Shift+Y"),
-            "a connected extension without audio output names is not started");
+        Equal("Ctrl+Shift+U", RemoteForm.CaptureShortcut(new TabAudioBridge.BrowserStatus { Shortcut = "Ctrl+Shift+U", DevicesVisible = false }, "Alt+Shift+Y"),
+            "an output permission hint must not prevent the extension from trying the actual TV output");
+        Equal(null, RemoteForm.CaptureShortcut(new TabAudioBridge.BrowserStatus { Shortcut = "", DevicesVisible = true }, "Alt+Shift+Y"),
+            "a connected extension with no shortcut does not fall back to a stale binding");
         Equal("Alt+Shift+Y", RemoteForm.CaptureShortcut(null, "Alt+Shift+Y"),
             "a disconnected extension seen earlier is woken up with its last shortcut");
         Equal(null, RemoteForm.CaptureShortcut(null, null), "an extension never seen is not pressed blindly");

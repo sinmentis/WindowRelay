@@ -410,7 +410,7 @@ async function autoStart(tabId) {
     return false;
   autoStartUntil = 0;
   const tab = await chrome.tabs.get(tabId);
-  await toggleCapture(tab).catch(e => fail(tab, t('errCapture', e.message), false, 'capture'));
+  await toggleCapture(tab, true).catch(e => fail(tab, t('errCapture', e.message), false, 'capture'));
   return state.capturingTabId === tabId;
 }
 
