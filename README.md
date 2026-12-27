@@ -102,6 +102,9 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 Run the app tests with `dotnet run --project tests\WindowRelay.Tests\WindowRelay.Tests.csproj -c Release`.
 Add `-- --native` on Windows to include window placement tests.
 
+Release tags also submit the browser extension to the Chrome Web Store and Edge Add-ons once configured;
+see [Docs/store-publishing.md](Docs/store-publishing.md).
+
 ## 中文
 在电视上放视频，同时在电脑上干自己的事。选一个窗口投到电视（无边框铺满），只有这个程序的声音走电视；
 在自己屏幕的预览画面里用鼠标操作电视，电视上看不到鼠标。也可以把任意窗口变成置顶小窗。

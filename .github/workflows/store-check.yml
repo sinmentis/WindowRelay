@@ -1,0 +1,40 @@
+name: Check store credentials
+
+# Read-only: verifies the Chrome Web Store credentials and publisher ID by fetching the item status.
+# Run it from the Actions tab after setting up or rotating credentials (see Docs/store-publishing.md).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chrome-web-store:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch item status
+        env:
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          ITEM: publishers/${{ vars.CWS_PUBLISHER_ID }}/items/pincbjilcflkjbklinjlleemmddhojhb
+        run: |
+          set -euo pipefail
+          if ! resp=$(curl -sS --fail-with-body https://oauth2.googleapis.com/token \
+              --data-urlencode "client_id=$CLIENT_ID" --data-urlencode "client_secret=$CLIENT_SECRET" \
+              --data-urlencode "refresh_token=$REFRESH_TOKEN" -d grant_type=refresh_token); then
+            echo "$resp" >&2
+            echo "::error::Unable to refresh the Chrome Web Store token"
+            exit 1
+          fi
+          TOKEN=$(jq -r '.access_token' <<<"$resp")
+          echo "::add-mask::$TOKEN"
+
+          if ! status=$(curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" \
+              "https://chromewebstore.googleapis.com/v2/$ITEM:fetchStatus"); then
+            echo "$status" >&2
+            echo "::error::fetchStatus failed; check CWS_PUBLISHER_ID and that the account owns the item"
+            exit 1
+          fi
+          echo "$status" | jq .
+          echo "Chrome Web Store credentials OK. Published state: $(jq -r '.publishedItemRevisionStatus.state // "none"' <<<"$status")" >> "$GITHUB_STEP_SUMMARY"

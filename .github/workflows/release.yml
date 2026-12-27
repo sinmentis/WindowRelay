@@ -52,6 +52,13 @@ jobs:
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
           } | Set-Content dist\SHA256SUMS.txt -Encoding ascii
 
+      - name: Keep the browser extension for the store jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-extension
+          path: dist/WindowRelay_${{ github.ref_name }}_browser_extension.zip
+          if-no-files-found: error
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -73,3 +80,129 @@ jobs:
             dist/WindowRelay_${{ github.ref_name }}_portable.zip
             dist/WindowRelay_${{ github.ref_name }}_browser_extension.zip
             dist/SHA256SUMS.txt
+
+  # Submits the extension to the Chrome Web Store (review, then auto-publish). Skipped until configured;
+  # see Docs/store-publishing.md. Authenticates with an OAuth refresh token of the publisher account.
+  chrome-web-store:
+    needs: build
+    if: vars.CWS_PUBLISHER_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download extension package
+        uses: actions/download-artifact@v4
+        with:
+          name: browser-extension
+
+      - name: Upload and submit for review
+        env:
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          ITEM: publishers/${{ vars.CWS_PUBLISHER_ID }}/items/pincbjilcflkjbklinjlleemmddhojhb
+          ZIP: WindowRelay_${{ github.ref_name }}_browser_extension.zip
+        run: |
+          set -euo pipefail
+          api=https://chromewebstore.googleapis.com
+
+          if ! resp=$(curl -sS --fail-with-body https://oauth2.googleapis.com/token \
+              --data-urlencode "client_id=$CLIENT_ID" --data-urlencode "client_secret=$CLIENT_SECRET" \
+              --data-urlencode "refresh_token=$REFRESH_TOKEN" -d grant_type=refresh_token); then
+            echo "$resp" >&2
+            echo "::error::Unable to refresh the Chrome Web Store token; see Docs/store-publishing.md"
+            exit 1
+          fi
+          TOKEN=$(jq -r '.access_token' <<<"$resp")
+          echo "::add-mask::$TOKEN"
+
+          # Prints the response body; on an HTTP error also shows it in the log before failing.
+          call() {
+            local out
+            if ! out=$(curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" "$@"); then
+              echo "$out" >&2
+              return 1
+            fi
+            echo "$out"
+          }
+
+          resp=$(call -X POST -T "$ZIP" "$api/upload/v2/$ITEM:upload")
+          echo "$resp"
+          state=$(jq -r '.uploadState' <<<"$resp")
+          for _ in $(seq 30); do
+            [ "$state" = IN_PROGRESS ] || break
+            sleep 10
+            resp=$(call "$api/v2/$ITEM:fetchStatus")
+            state=$(jq -r '.lastAsyncUploadState' <<<"$resp")
+          done
+          if [ "$state" != SUCCEEDED ]; then
+            echo "::error::Chrome Web Store upload ended in state $state"
+            exit 1
+          fi
+
+          resp=$(call -X POST -H 'Content-Type: application/json' -d '{}' "$api/v2/$ITEM:publish")
+          echo "$resp"
+          echo "Chrome Web Store: ${{ github.ref_name }} submitted, state $(jq -r '.state' <<<"$resp")." >> "$GITHUB_STEP_SUMMARY"
+
+  # Submits the extension to Microsoft Edge Add-ons (certification, then auto-publish). Skipped until
+  # configured; see Docs/store-publishing.md.
+  edge-add-ons:
+    needs: build
+    if: vars.EDGE_PRODUCT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download extension package
+        uses: actions/download-artifact@v4
+        with:
+          name: browser-extension
+
+      - name: Upload and submit for certification
+        env:
+          API_KEY: ${{ secrets.EDGE_API_KEY }}
+          CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          PRODUCT: ${{ vars.EDGE_PRODUCT_ID }}
+          ZIP: WindowRelay_${{ github.ref_name }}_browser_extension.zip
+          NOTES: WindowRelay ${{ github.ref_name }}. Release notes https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          api="https://api.addons.microsoftedge.microsoft.com/v1/products/$PRODUCT/submissions"
+          auth=(-H "Authorization: ApiKey $API_KEY" -H "X-ClientID: $CLIENT_ID")
+
+          # Starts an operation and prints its ID (from the Location header).
+          start() {
+            local headers body op
+            headers=$(mktemp)
+            body=$(curl -sS -D "$headers" -w '\n%{http_code}' "${auth[@]}" "$@")
+            if [ "${body##*$'\n'}" != 202 ]; then
+              echo "Request failed: $body" >&2
+              return 1
+            fi
+            op=$(tr -d '\r' <"$headers" | awk -F': ' 'tolower($1) == "location" { print $2 }')
+            [ -n "$op" ] || { echo "No operation ID returned" >&2; return 1; }
+            echo "${op##*/}"
+          }
+          wait_for() {
+            local resp status
+            for _ in $(seq 60); do
+              resp=$(curl -sS "${auth[@]}" "$1")
+              status=$(jq -r '.status // empty' <<<"$resp")
+              [ "$status" = InProgress ] || break
+              sleep 10
+            done
+            echo "$resp"
+            if [ "$status" != Succeeded ]; then
+              echo "::error::Edge Add-ons operation ended with status ${status:-unknown}"
+              exit 1
+            fi
+          }
+
+          op=$(start -X POST -H 'Content-Type: application/zip' -T "$ZIP" "$api/draft/package")
+          wait_for "$api/draft/package/operations/$op"
+
+          op=$(start -X POST -H 'Content-Type: application/json' -d "$(jq -n --arg notes "$NOTES" '{notes: $notes}')" "$api")
+          wait_for "$api/operations/$op"
+          echo "Edge Add-ons: ${{ github.ref_name }} submitted for certification." >> "$GITHUB_STEP_SUMMARY"
