@@ -118,7 +118,7 @@ namespace OnTopReplica.TvMode {
 
         /// <summary>Assigns every fixed string in the current interface language.</summary>
         private void ApplyStrings() {
-            Text = "WindowRelay";
+            Text = "WindowRelay v" + Updater.CurrentVersion.ToString(3);
             _setupMore.Tip = Strings.SetupMore;
             _more.Tip = Strings.SetupMore;
             _windowLabel.Text = Strings.SetupPickWindow;
