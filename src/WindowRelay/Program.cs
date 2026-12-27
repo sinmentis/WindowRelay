@@ -74,7 +74,16 @@ namespace OnTopReplica {
             TvMode.TabAudioRegistration.Register();
             Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
 
-            using (var app = new TvMode.TrayApp()) {
+            try {
+                new TvMode.StartupRegistration().UpgradeLegacyEntry();
+            }
+            catch (Exception ex) {
+                Log.WriteException("Unable to upgrade the Windows startup entry", ex);
+            }
+
+            //Started at Windows sign-in: stay in the tray until the user opens the remote
+            bool showRemote = !TvMode.StartupRegistration.IsStartupLaunch(args);
+            using (var app = new TvMode.TrayApp(showRemote)) {
                 Log.Write("Entering application loop");
                 Application.Run(app);
             }

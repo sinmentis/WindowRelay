@@ -26,7 +26,7 @@ namespace OnTopReplica.TvMode {
         UpdateInfo _pendingUpdate;
         Version _announcedVersion;
 
-        public TrayApp() {
+        public TrayApp(bool showRemote = true) {
             _remote = new RemoteForm();
             //After the first control: the UI synchronization context exists
             TabAudioBridge.Start();
@@ -71,7 +71,11 @@ namespace OnTopReplica.TvMode {
             Localization.LanguageChanged += Localization_LanguageChanged;
             UpdateMenu();
 
-            _remote.ShowRemote();
+            if (showRemote)
+                _remote.ShowRemote();
+            else
+                //Hidden: still create the window so global shortcuts and "show" requests from a second launch work
+                _ = _remote.Handle;
         }
 
         private void ThemeManager_ThemeChanged(object sender, EventArgs e) {

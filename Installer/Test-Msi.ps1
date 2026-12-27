@@ -45,13 +45,13 @@ Assert (Test-Path $shortcut) 'Start menu shortcut created'
 Assert ((Get-ItemProperty $msiKey).InstallDir -eq "$installDir\") 'install folder registered'
 
 # Simulate what the app and in-app updater write at runtime.
-Set-ItemProperty $runKey -Name WindowRelay -Value "`"$exe`""
+Set-ItemProperty $runKey -Name WindowRelay -Value "`"$exe`" --autostart"
 $hostKeys | ForEach-Object { New-Item -Force $_ | Out-Null }
 Set-Content (Join-Path $installDir 'WindowRelay.exe.0123.old') 'leftover'
 
 Invoke-Msiexec 'upgrade' '/i', "`"$Msi`""
 Assert (Test-Path $exe) 'WindowRelay.exe present after upgrade'
-Assert ((Get-Autostart) -eq "`"$exe`"") 'autostart kept on upgrade'
+Assert ((Get-Autostart) -eq "`"$exe`" --autostart") 'autostart kept on upgrade'
 Assert (-not ($hostKeys | Where-Object { -not (Test-Path $_) })) 'browser host registration kept on upgrade'
 
 Invoke-Msiexec 'uninstall' '/x', "`"$Msi`""
@@ -70,6 +70,7 @@ New-Item -ItemType Directory -Force $installDir, (Split-Path $shortcut) | Out-Nu
 Set-Content $nsisUninstallLink 'nsis'
 New-Item -Force $nsisKey | Out-Null
 Set-ItemProperty $nsisKey -Name UninstallString -Value "`"$installDir\WindowRelay-Uninstall.exe`""
+# Older versions registered autostart without --autostart.
 Set-ItemProperty $runKey -Name WindowRelay -Value "`"$exe`""
 
 Invoke-Msiexec 'migrate' '/i', "`"$Msi`""

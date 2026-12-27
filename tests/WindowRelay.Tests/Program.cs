@@ -17,7 +17,7 @@ static class Program {
     const string StartupRunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     const string StartupApprovalKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
     const string StartupPath = @"C:\Program Files\WindowRelay\WindowRelay.exe";
-    const string StartupCommand = @"""C:\Program Files\WindowRelay\WindowRelay.exe""";
+    const string StartupCommand = @"""C:\Program Files\WindowRelay\WindowRelay.exe"" --autostart";
 
     [STAThread]
     static int Main(string[] args) {
@@ -90,6 +90,17 @@ static class Program {
             Equal(StartupRegistration.State.Off, startup.Read(), "a different copy is not enabled");
             startup.SetEnabled(false);
             Equal(other, run.GetValue("WindowRelay") as string, "turning startup off leaves a different copy alone");
+            startup.UpgradeLegacyEntry();
+            Equal(other, run.GetValue("WindowRelay") as string, "upgrading leaves a different copy alone");
+
+            const string legacy = @"""C:\Program Files\WindowRelay\WindowRelay.exe""";
+            run.SetValue("WindowRelay", legacy);
+            Equal(StartupRegistration.State.On, startup.Read(), "a registration from an older version counts as enabled");
+            startup.UpgradeLegacyEntry();
+            Equal(StartupCommand, run.GetValue("WindowRelay") as string, "an older registration is upgraded to start in the tray");
+            Equal(true, StartupRegistration.IsStartupLaunch(new[] { "--AutoStart" }), "the sign-in launch is recognized");
+            Equal(false, StartupRegistration.IsStartupLaunch(Array.Empty<string>()), "a normal launch shows the window");
+            startup.SetEnabled(false);
 
             using var approval = registry.CreateSubKey(StartupApprovalKey);
             byte[] blocked = { 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 };

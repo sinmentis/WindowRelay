@@ -10,6 +10,9 @@ namespace OnTopReplica.TvMode {
         const string ApprovedKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
         const string ValueName = "WindowRelay";
 
+        /// <summary>Passed by the Windows sign-in launch so the app starts in the tray without opening its window.</summary>
+        public const string LaunchArgument = "--autostart";
+
         readonly RegistryKey _registry;
         readonly string _executablePath;
 
@@ -45,7 +48,7 @@ namespace OnTopReplica.TvMode {
                 return State.Off;
             }
 
-            string command = Quote(path);
+            string command = Command(path);
             if (command.Length > 260)
                 throw new PathTooLongException("The Windows startup command exceeds 260 characters.");
 
@@ -59,8 +62,29 @@ namespace OnTopReplica.TvMode {
             return state;
         }
 
+        /// <summary>
+        /// Rewrites a registration made by an older version (no <see cref="LaunchArgument"/>),
+        /// so sign-in launches stop opening the window. Approval state is keyed by name and is kept.
+        /// </summary>
+        public void UpgradeLegacyEntry() {
+            string path = _executablePath ?? ExecutablePath();
+            using var runKey = _registry.OpenSubKey(RunKeyPath, writable: true);
+            if (string.Equals(runKey?.GetValue(ValueName) as string, Quote(path), StringComparison.OrdinalIgnoreCase))
+                runKey.SetValue(ValueName, Command(path), RegistryValueKind.String);
+        }
+
+        public static bool IsStartupLaunch(string[] args) {
+            return args != null && Array.Exists(args, a => string.Equals(a, LaunchArgument, StringComparison.OrdinalIgnoreCase));
+        }
+
         static bool IsCurrentEntry(RegistryKey runKey, string path) {
-            return string.Equals(runKey?.GetValue(ValueName) as string, Quote(path), StringComparison.OrdinalIgnoreCase);
+            string value = runKey?.GetValue(ValueName) as string;
+            return string.Equals(value, Command(path), StringComparison.OrdinalIgnoreCase)
+                || string.Equals(value, Quote(path), StringComparison.OrdinalIgnoreCase);
+        }
+
+        static string Command(string path) {
+            return Quote(path) + " " + LaunchArgument;
         }
 
         static State ReadApproval(RegistryKey approvedKey) {

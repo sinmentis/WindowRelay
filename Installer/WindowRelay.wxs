@@ -80,7 +80,9 @@
     </Feature>
 
     <!-- On a real uninstall (not a major upgrade), undo what the app registers at runtime. -->
-    <SetProperty Id="EXPECTEDAUTOSTART" Value="&quot;[INSTALLFOLDER]WindowRelay.exe&quot;" After="CostFinalize" Sequence="execute" />
+    <SetProperty Id="EXPECTEDAUTOSTART" Value="&quot;[INSTALLFOLDER]WindowRelay.exe&quot; --autostart" After="CostFinalize" Sequence="execute" />
+    <!-- Registered by versions before the sign-in launch started hidden in the tray. -->
+    <SetProperty Id="EXPECTEDAUTOSTARTLEGACY" Value="&quot;[INSTALLFOLDER]WindowRelay.exe&quot;" After="CostFinalize" Sequence="execute" />
     <SetProperty Id="RemoveAutostart" Before="RemoveAutostart" Sequence="execute"
                  Value="&quot;[System64Folder]reg.exe&quot; delete &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; /v WindowRelay /f" />
     <SetProperty Id="RemoveChromeHost" Before="RemoveChromeHost" Sequence="execute"
@@ -97,7 +99,7 @@
 
     <InstallExecuteSequence>
       <Custom Action="RemoveAutostart" Before="RemoveFiles"
-              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND AUTOSTARTCMD~=EXPECTEDAUTOSTART" />
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND (AUTOSTARTCMD~=EXPECTEDAUTOSTART OR AUTOSTARTCMD~=EXPECTEDAUTOSTARTLEGACY)" />
       <Custom Action="RemoveChromeHost" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
       <Custom Action="RemoveEdgeHost" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
       <Custom Action="RemoveHostManifest" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
